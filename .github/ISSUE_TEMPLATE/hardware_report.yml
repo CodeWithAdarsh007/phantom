@@ -1,0 +1,55 @@
+name: Hardware compatibility report
+description: Tell us whether PHANTOM works on your OS / CPU / GPU. Failures are just as useful as successes.
+labels: ["hardware compatibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is how configurations move from *untested* to *tested* in docs/HARDWARE_COMPATIBILITY.md. Real runs only, please. Simulations or dependency checks do not count.
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [Windows 11, Windows 10, Linux, macOS (Apple Silicon), WSL2, Other]
+    validations:
+      required: true
+  - type: input
+    id: hw
+    attributes:
+      label: CPU, GPU, RAM, GPU driver / CUDA version
+      placeholder: "Ryzen 7 7840HS, RTX 4060 8 GB, 32 GB RAM, driver 5xx, CUDA 12.6"
+    validations:
+      required: true
+  - type: dropdown
+    id: backend
+    attributes:
+      label: Backend tested
+      options: [CUDA, CPU, MPS]
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Setup command used
+      placeholder: python scripts/setup.py --torch cuda
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `python scripts/doctor.py --deep`
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: run
+    attributes:
+      label: Real processing run
+      description: Clip used (e.g. the synthetic GRID S02 clip from the README), its duration, number of faces, processing time, and `extraction.device` from data/sessions/<id>/session.json.
+    validations:
+      required: true
+  - type: textarea
+    id: problems
+    attributes:
+      label: Errors or problems (with log excerpts)
+      render: text

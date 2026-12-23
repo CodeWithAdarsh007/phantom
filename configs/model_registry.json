@@ -1,0 +1,182 @@
+{
+ "generated": "2026-12-23T21:29:09",
+ "models": [
+  {
+   "id": "falcon",
+   "name": "Falcon (AVTSE)",
+   "version": "paper checkpoint, epoch 714",
+   "repository": "https://github.com/JusperLee/Falcon",
+   "code_revision": "398f92215b13476e5a11c9dd583dd6f8b32483b5",
+   "checkpoint_url": "https://huggingface.co/JusperLee/Falcon/resolve/e50af93425c65dfabf15a7f6ea62991c5b632838/falcon.pt",
+   "revision": "e50af93425c65dfabf15a7f6ea62991c5b632838",
+   "files": [
+    "falcon/falcon.pt"
+   ],
+   "license": "Apache-2.0 (code and weights, per repository and model card)",
+   "required": true,
+   "role": "Audio-visual target speaker extraction: one pass per visible speaker, conditioned on that speaker's mouth crops.",
+   "devices": [
+    "mps",
+    "cpu",
+    "cuda (untested here)"
+   ],
+   "limitations": [
+    "Trained on LRS-style aligned crops; PHANTOM uses Studio-style geometric crops.",
+    "Needs the target's mouth visible; quality drops when the face is lost (crop is held).",
+    "Windowed inference, not a stateful streaming model."
+   ],
+   "installed": true,
+   "size_bytes": 47156343,
+   "sha256": {
+    "falcon/falcon.pt": "a1888b5a3484a38a68c42d1a0e73334b1f2e7924c6e6444b2cfdd27becce928c"
+   },
+   "params_total": 11724385,
+   "params_trainable": 537697,
+   "params_note": "nn.Module parameters after strict loading; the 11.19 M FRCNN lip encoder is frozen, the audio network is the trained part"
+  },
+  {
+   "id": "face_landmarker",
+   "name": "MediaPipe Face Landmarker",
+   "version": "float16 v1 (tasks-vision 1.0.1 bundle)",
+   "repository": "https://github.com/google-ai-edge/mediapipe",
+   "checkpoint_url": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+   "revision": "float16/1",
+   "files": [
+    "mediapipe/face_landmarker.task"
+   ],
+   "license": "Apache-2.0",
+   "required": true,
+   "role": "478 facial landmarks per face: mouth corners, lips, face width, head pose for the mouth crop and overlays.",
+   "devices": [
+    "cpu (XNNPACK)"
+   ],
+   "limitations": [
+    "Its own BlazeFace short-range detector misses small faces; PHANTOM detects faces with YuNet first."
+   ],
+   "installed": true,
+   "size_bytes": 3758596,
+   "sha256": {
+    "mediapipe/face_landmarker.task": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+   },
+   "params_total": null,
+   "params_trainable": null,
+   "params_note": "not verified"
+  },
+  {
+   "id": "yunet",
+   "name": "YuNet face detector",
+   "version": "2023mar",
+   "repository": "https://github.com/opencv/opencv_zoo",
+   "revision": "48b10fa505aeb51fbd127fc60a5c660040e823b7",
+   "checkpoint_url": "https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx",
+   "files": [
+    "yunet/face_detection_yunet_2023mar.onnx"
+   ],
+   "license": "MIT",
+   "required": true,
+   "role": "Full-frame multi-face detection, so several small faces in a wide laptop shot are all found.",
+   "devices": [
+    "cpu (OpenCV DNN)"
+   ],
+   "limitations": [
+    "Detection only; identity comes from the tracker, not from YuNet."
+   ],
+   "installed": true,
+   "size_bytes": 232589,
+   "sha256": {
+    "yunet/face_detection_yunet_2023mar.onnx": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4"
+   },
+   "params_total": 53121,
+   "params_trainable": null,
+   "params_note": "ONNX initializers"
+  },
+  {
+   "id": "wespeaker",
+   "name": "WeSpeaker ResNet34-LM",
+   "version": "voxceleb_resnet34_LM (ONNX)",
+   "repository": "https://github.com/wenet-e2e/wespeaker",
+   "checkpoint_url": "https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet34-LM/resolve/f0c48c298fd835726c27956a5d617bad7115627e/voxceleb_resnet34_LM.onnx",
+   "revision": "f0c48c298fd835726c27956a5d617bad7115627e",
+   "files": [
+    "wespeaker_resnet34_lm/voxceleb_resnet34_LM.onnx"
+   ],
+   "license": "CC-BY-4.0 (model card); trained on VoxCeleb2 dev",
+   "required": false,
+   "role": "Session-local voiceprints; verifies each extracted track segment by segment and flags MISMATCH / UNCERTAIN.",
+   "devices": [
+    "cpu (onnxruntime)"
+   ],
+   "limitations": [
+    "Verifies identity; cannot extract a voice.",
+    "English-dominant training data."
+   ],
+   "installed": true,
+   "size_bytes": 26530309,
+   "sha256": {
+    "wespeaker_resnet34_lm/voxceleb_resnet34_LM.onnx": "7bb2f06e9df17cdf1ef14ee8a15ab08ed28e8d0ef5054ee135741560df2ec068"
+   },
+   "params_total": 6630336,
+   "params_trainable": null,
+   "params_note": "ONNX initializers"
+  },
+  {
+   "id": "deepfilternet3",
+   "name": "DeepFilterNet3",
+   "version": "deep-filter 0.5.6 (model embedded in binary)",
+   "repository": "https://github.com/Rikorose/DeepFilterNet",
+   "checkpoint_url": "https://github.com/Rikorose/DeepFilterNet/releases/download/v0.5.6/deep-filter-0.5.6-aarch64-apple-darwin",
+   "revision": "v0.5.6",
+   "files": [
+    "deepfilternet3/deep-filter"
+   ],
+   "license": "MIT OR Apache-2.0",
+   "required": false,
+   "role": "Optional residual-noise suppression after extraction (A/B toggle).",
+   "devices": [
+    "cpu (tract)"
+   ],
+   "limitations": [
+    "Size shown is the whole executable incl. the embedded model.",
+    "Does not remove other voices; can dull speech."
+   ],
+   "params_note": "embedded in the binary; not counted",
+   "installed": true,
+   "size_bytes": 27877081,
+   "sha256": {
+    "deepfilternet3/deep-filter": "4601e7f4e4c03e59a4c5b5000216ef3add3e808799cfccd95e14e83ea4611081"
+   },
+   "params_total": null,
+   "params_trainable": null
+  },
+  {
+   "id": "tiger_tiny",
+   "name": "TIGER-speech tiny",
+   "version": "JusperLee/TIGER-speech-tiny",
+   "repository": "https://github.com/JusperLee/TIGER",
+   "checkpoint_url": "https://huggingface.co/JusperLee/TIGER-speech-tiny/resolve/63c431b0639a6cbe8b923a99ab2e809ee610ad33/model.safetensors",
+   "revision": "63c431b0639a6cbe8b923a99ab2e809ee610ad33",
+   "files": [
+    "tiger_tiny/model.safetensors"
+   ],
+   "license": "Apache-2.0",
+   "required": false,
+   "role": "Audio-only 2-speaker separation baseline for the Benchmark Arena (no faces).",
+   "devices": [
+    "cpu (MPS fails: non-divisible adaptive_avg_pool1d in the upstream model)"
+   ],
+   "limitations": [
+    "Always outputs 2 sources; cannot know which output is which person."
+   ],
+   "installed": true,
+   "size_bytes": 486224,
+   "sha256": {
+    "tiger_tiny/model.safetensors": "16108e2f365fce49b2380e4fcc07892f5287698a9ee26d8247f83ef88e329865"
+   },
+   "params_total": 102116,
+   "params_trainable": 102116,
+   "params_note": "safetensors tensors"
+  }
+ ],
+ "core_weight_bytes": 51147528,
+ "all_weight_bytes": 106041142
+}

@@ -1,0 +1,19 @@
+# PHANTOM direct dependencies (pinned to the tested versions). requirements.lock pins everything.
+torch==2.14.1
+numpy==2.4.6
+scipy==1.17.1
+einops==0.8.2
+pyyaml==6.0.3
+safetensors==0.8.0
+mediapipe==1.5.0
+opencv-contrib-python==5.1.0.95
+onnx==1.24.0
+onnxruntime==1.32.0
+soundfile==0.14.0
+sounddevice==0.5.6
+faster-whisper==1.2.1
+fastapi==0.142.2
+uvicorn[standard]==0.54.0
+python-multipart==0.0.37
+websockets==17.4
+psutil==7.2.2

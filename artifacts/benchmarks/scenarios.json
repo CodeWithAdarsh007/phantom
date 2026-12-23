@@ -1,0 +1,2053 @@
+{
+ "S01_one_speaker": {
+  "scenario": "S01_one_speaker",
+  "title": "One speaker + fan noise",
+  "classification": "SYNTHETIC MIXTURE",
+  "tests": [
+   "T01"
+  ],
+  "seconds": 16.0,
+  "noise": {
+   "kind": "fan",
+   "snr_db": 10,
+   "source": "synthetic (filtered noise + 120 Hz hum)"
+  },
+  "speakers_expected": 1,
+  "speakers_detected": 1,
+  "association_unique": true,
+  "session": "20261223-073624-96fd8d",
+  "device": "mps",
+  "wall_seconds": 17.59,
+  "timings_s": {
+   "probe": 0.023,
+   "decode": 0.043,
+   "preview": 0.303,
+   "tracking": 5.307,
+   "extract": 9.582,
+   "derive": 2.334
+  },
+  "rtf_per_speaker": [
+   0.2129
+  ],
+  "identity_state_counts": {
+   "VERIFIED": 5
+  },
+  "voiceprint_similarity": [
+   [
+    1.0
+   ]
+  ],
+  "tracking_merges": [],
+  "faces_hist": [
+   12,
+   388
+  ],
+  "rows": [
+   {
+    "speaker": 1,
+    "source": 1,
+    "grid_speaker": "s1",
+    "visible_fraction": 0.97,
+    "tracklets": [
+     1
+    ],
+    "si_sdr": 14.59,
+    "si_sdr_mixture": 9.99,
+    "si_sdri": 4.6,
+    "leakage_db": [],
+    "artifact_db": -17.7,
+    "noise_db": -17.5,
+    "si_sdr_vs_each_source": [
+     14.59
+    ],
+    "si_sdr_enhanced": 13.94,
+    "leakage_db_enhanced": [],
+    "noise_db_enhanced": -23.7
+   }
+  ],
+  "mean_si_sdri": 4.6,
+  "mean_si_sdr": 14.59
+ },
+ "S02_two_speakers": {
+  "scenario": "S02_two_speakers",
+  "title": "Two speakers overlapping (M+F)",
+  "classification": "SYNTHETIC MIXTURE",
+  "tests": [
+   "T02"
+  ],
+  "seconds": 16.0,
+  "noise": null,
+  "speakers_expected": 2,
+  "speakers_detected": 2,
+  "association_unique": true,
+  "session": "20261223-073642-729db9",
+  "device": "mps",
+  "wall_seconds": 13.23,
+  "timings_s": {
+   "probe": 0.045,
+   "decode": 0.049,
+   "preview": 0.438,
+   "tracking": 6.67,
+   "extract": 3.352,
+   "derive": 2.674
+  },
+  "rtf_per_speaker": [
+   0.1188,
+   0.0904
+  ],
+  "identity_state_counts": {
+   "VERIFIED": 10
+  },
+  "voiceprint_similarity": [
+   [
+    1.0,
+    0.1462
+   ],
+   [
+    0.1462,
+    1.0
+   ]
+  ],
+  "tracking_merges": [],
+  "faces_hist": [
+   0,
+   12,
+   388
+  ],
+  "rows": [
+   {
+    "speaker": 1,
+    "source": 1,
+    "grid_speaker": "s1",
+    "visible_fraction": 0.97,
+    "tracklets": [
+     1
+    ],
+    "si_sdr": 11.84,
+    "si_sdr_mixture": 0.04,
+    "si_sdri": 11.8,
+    "leakage_db": [
+     -28.0
+    ],
+    "artifact_db": -11.9,
+    "si_sdr_vs_each_source": [
+     11.84,
+     -27.27
+    ],
+    "si_sdr_enhanced": 11.62,
+    "leakage_db_enhanced": [
+     -28.6
+    ]
+   },
+   {
+    "speaker": 2,
+    "source": 2,
+    "grid_speaker": "s4",
+    "visible_fraction": 1.0,
+    "tracklets": [
+     2
+    ],
+    "si_sdr": 11.85,
+    "si_sdr_mixture": 0.04,
+    "si_sdri": 11.81,
+    "leakage_db": [
+     -28.8
+    ],
+    "artifact_db": -11.9,
+    "si_sdr_vs_each_source": [
+     -27.91,
+     11.85
+    ],
+    "si_sdr_enhanced": 11.22,
+    "leakage_db_enhanced": [
+     -29.1
+    ]
+   }
+  ],
+  "mean_si_sdri": 11.8,
+  "mean_si_sdr": 11.84
+ },
+ "S03_three_speakers": {
+  "scenario": "S03_three_speakers",
+  "title": "Three speakers overlapping (M+F+F)",
+  "classification": "SYNTHETIC MIXTURE",
+  "tests": [
+   "T03"
+  ],
+  "seconds": 16.0,
+  "noise": null,
+  "speakers_expected": 3,
+  "speakers_detected": 3,
+  "association_unique": true,
+  "session": "20261223-070156-728b96",
+  "device": "mps",
+  "wall_seconds": 0.0,
+  "timings_s": {
+   "probe": 0.027,
+   "decode": 0.057,
+   "preview": 0.427,
+   "tracking": 9.486,
+   "extract": 6.984,
+   "derive": 3.957
+  },
+  "rtf_per_speaker": [
+   0.1245,
+   0.093,
+   0.0929
+  ],
+  "identity_state_counts": {
+   "VERIFIED": 14,
+   "UNCERTAIN": 1
+  },
+  "voiceprint_similarity": [
+   [
+    1.0,
+    0.106,
+    0.0437
+   ],
+   [
+    0.106,
+    1.0,
+    0.2626
+   ],
+   [
+    0.0437,
+    0.2626,
+    1.0
+   ]
+  ],
+  "tracking_merges": [],
+  "faces_hist": [
+   0,
+   0,
+   12,
+   388
+  ],
+  "rows": [
+   {
+    "speaker": 1,
+    "source": 1,
+    "grid_speaker": "s1",
+    "visible_fraction": 0.97,
+    "tracklets": [
+     1
+    ],
+    "si_sdr": 8.16,
+    "si_sdr_mixture": -3.1,
+    "si_sdri": 11.26,
+    "leakage_db": [
+     -25.0,
+     -18.8
+    ],
+    "artifact_db": -8.7,
+    "si_sdr_vs_each_source": [
+     8.16,
+     -24.64,
+     -20.14
+    ],
+    "si_sdr_enhanced": 8.01,
+    "leakage_db_enhanced": [
+     -25.4,
+     -19.1
+    ]
+   },
+   {
+    "speaker": 2,
+    "source": 2,
+    "grid_speaker": "s4",
+    "visible_fraction": 1.0,
+    "tracklets": [
+     2
+    ],
+    "si_sdr": 1.99,
+    "si_sdr_mixture": -2.83,
+    "si_sdri": 4.82,
+    "leakage_db": [
+     -24.6,
+     -5.9
+    ],
+    "artifact_db": -4.2,
+    "si_sdr_vs_each_source": [
+     -26.74,
+     1.99,
+     -7.08
+    ],
+    "si_sdr_enhanced": 1.91,
+    "leakage_db_enhanced": [
+     -24.8,
+     -5.9
+    ]
+   },
+   {
+    "speaker": 3,
+    "source": 3,
+    "grid_speaker": "s20",
+    "visible_fraction": 1.0,
+    "tracklets": [
+     3
+    ],
+    "si_sdr": 0.82,
+    "si_sdr_mixture": -3.02,
+    "si_sdri": 3.84,
+    "leakage_db": [
+     -22.2,
+     -13.8
+    ],
+    "artifact_db": -1.1,
+    "si_sdr_vs_each_source": [
+     -25.88,
+     -15.83,
+     0.82
+    ],
+    "si_sdr_enhanced": 0.63,
+    "leakage_db_enhanced": [
+     -24.7,
+     -14.9
+    ]
+   }
+  ],
+  "mean_si_sdri": 6.64,
+  "mean_si_sdr": 3.66
+ },
+ "S04_volume_gap": {
+  "scenario": "S04_volume_gap",
+  "title": "Three speakers, 14 dB level spread",
+  "classification": "SYNTHETIC MIXTURE",
+  "tests": [
+   "T07"
+  ],
+  "seconds": 16.0,
+  "noise": null,
+  "speakers_expected": 3,
+  "speakers_detected": 3,
+  "association_unique": true,
+  "session": "20261223-073656-060e98",
+  "device": "mps",
+  "wall_seconds": 16.88,
+  "timings_s": {
+   "probe": 0.037,
+   "decode": 0.047,
+   "preview": 0.426,
+   "tracking": 8.25,
+   "extract": 4.739,
+   "derive": 3.378
+  },
+  "rtf_per_speaker": [
+   0.1143,
+   0.0904,
+   0.0911
+  ],
+  "identity_state_counts": {
+   "VERIFIED": 14,
+   "UNCERTAIN": 1
+  },
+  "voiceprint_similarity": [
+   [
+    1.0,
+    0.1414,
+    0.0591
+   ],
+   [
+    0.1414,
+    1.0,
+    0.313
+   ],
+   [
+    0.0591,
+    0.313,
+    1.0
+   ]
+  ],
+  "tracking_merges": [],
+  "faces_hist": [
+   0,
+   0,
+   12,
+   388
+  ],
+  "rows": [
+   {
+    "speaker": 1,
+    "source": 1,
+    "grid_speaker": "s1",
+    "visible_fraction": 0.97,
+    "tracklets": [
+     1
+    ],
+    "si_sdr": 4.35,
+    "si_sdr_mixture": -4.31,
+    "si_sdri": 8.66,
+    "leakage_db": [
+     -30.3,
+     -14.2
+    ],
+    "artifact_db": -4.8,
+    "si_sdr_vs_each_source": [
+     4.35,
+     -29.79,
+     -15.9
+    ],
+    "si_sdr_enhanced": 4.26,
+    "leakage_db_enhanced": [
+     -31.0,
+     -14.6
+    ]
+   },
+   {
+    "speaker": 2,
+    "source": 2,
+    "grid_speaker": "s4",
+    "visible_fraction": 1.0,
+    "tracklets": [
+     2
+    ],
+    "si_sdr": -12.31,
+    "si_sdr_mixture": -14.82,
+    "si_sdri": 2.51,
+    "leakage_db": [
+     -12.8,
+     5.4
+    ],
+    "artifact_db": 11.5,
+    "si_sdr_vs_each_source": [
+     -26.02,
+     -12.31,
+     -6.39
+    ],
+    "si_sdr_enhanced": -13.19,
+    "leakage_db_enhanced": [
+     -15.4,
+     5.6
+    ]
+   },
+   {
+    "speaker": 3,
+    "source": 3,
+    "grid_speaker": "s20",
+    "visible_fraction": 1.0,
+    "tracklets": [
+     3
+    ],
+    "si_sdr": 7.08,
+    "si_sdr_mixture": 3.54,
+    "si_sdri": 3.54,
+    "leakage_db": [
+     -25.3,
+     -21.4
+    ],
+    "artifact_db": -7.3,
+    "si_sdr_vs_each_source": [
+     -27.76,
+     -21.03,
+     7.08
+    ],
+    "si_sdr_enhanced": 6.97,
+    "leakage_db_enhanced": [
+     -26.0,
+     -21.7
+    ]
+   }
+  ],
+  "mean_si_sdri": 4.9,
+  "mean_si_sdr": -0.29
+ },
+ "S05_similar_voices": {
+  "scenario": "S05_similar_voices",
+  "title": "Two male voices",
+  "classification": "SYNTHETIC MIXTURE",
+  "tests": [
+   "T08"
+  ],
+  "seconds": 16.0,
+  "noise": null,
+  "speakers_expected": 2,
+  "speakers_detected": 2,
+  "association_unique": true,
+  "session": "20261223-073713-744b7a",
+  "device": "mps",
+  "wall_seconds": 12.88,
+  "timings_s": {
+   "probe": 0.037,
+   "decode": 0.047,
+   "preview": 0.361,
+   "tracking": 6.574,
+   "extract": 3.394,
+   "derive": 2.47
+  },
+  "rtf_per_speaker": [
+   0.1226,
+   0.0894
+  ],
+  "identity_state_counts": {
+   "VERIFIED": 9,
+   "UNCERTAIN": 1
+  },
+  "voiceprint_similarity": [
+   [
+    1.0,
+    0.3734
+   ],
+   [
+    0.3734,
+    1.0
+   ]
+  ],
+  "tracking_merges": [],
+  "faces_hist": [
+   0,
+   12,
+   388
+  ],
+  "rows": [
+   {
+    "speaker": 1,
+    "source": 1,
+    "grid_speaker": "s1",
+    "visible_fraction": 0.97,
+    "tracklets": [
+     1
+    ],
+    "si_sdr": 1.5,
+    "si_sdr_mixture": -0.14,
+    "si_sdri": 1.64,
+    "leakage_db": [
+     -15.4
+    ],
+    "artifact_db": -1.7,
+    "si_sdr_vs_each_source": [
+     1.5,
+     -18.57
+    ],
+    "si_sdr_enhanced": 1.12,
+    "leakage_db_enhanced": [
+     -16.8
+    ]
+   },
+   {
+    "speaker": 2,
+    "source": 2,
+    "grid_speaker": "s2",
+    "visible_fraction": 1.0,
+    "tracklets": [
+     2
+    ],
+    "si_sdr": 2.41,
+    "si_sdr_mixture": -0.14,
+    "si_sdri": 2.55,
+    "leakage_db": [
+     -11.8
+    ],
+    "artifact_db": -3.0,
+    "si_sdr_vs_each_source": [
+     -14.16,
+     2.41
+    ],
+    "si_sdr_enhanced": 2.24,
+    "leakage_db_enhanced": [
+     -13.5
+    ]
+   }
+  ],
+  "mean_si_sdri": 2.09,
+  "mean_si_sdr": 1.96
+ },
+ "S06_three_similar": {
+  "scenario": "S06_three_similar",
+  "title": "Three speakers incl. two males",
+  "classification": "SYNTHETIC MIXTURE",
+  "tests": [
+   "T08"
+  ],
+  "seconds": 16.0,
+  "noise": null,
+  "speakers_expected": 3,
+  "speakers_detected": 3,
+  "association_unique": true,
+  "session": "20261223-073725-cb0e2d",
+  "device": "mps",
+  "wall_seconds": 16.74,
+  "timings_s": {
+   "probe": 0.039,
+   "decode": 0.043,
+   "preview": 0.39,
+   "tracking": 8.385,
+   "extract": 4.512,
+   "derive": 3.372
+  },
+  "rtf_per_speaker": [
+   0.1001,
+   0.0917,
+   0.0898
+  ],
+  "identity_state_counts": {
+   "VERIFIED": 13,
+   "SILENT": 1,
+   "UNCERTAIN": 1
+  },
+  "voiceprint_similarity": [
+   [
+    1.0,
+    0.3454,
+    0.0544
+   ],
+   [
+    0.3454,
+    1.0,
+    0.1035
+   ],
+   [
+    0.0544,
+    0.1035,
+    1.0
+   ]
+  ],
+  "tracking_merges": [],
+  "faces_hist": [
+   0,
+   0,
+   12,
+   388
+  ],
+  "rows": [
+   {
+    "speaker": 1,
+    "source": 1,
+    "grid_speaker": "s1",
+    "visible_fraction": 0.97,
+    "tracklets": [
+     1
+    ],
+    "si_sdr": 0.28,
+    "si_sdr_mixture": -3.29,
+    "si_sdri": 3.57,
+    "leakage_db": [
+     -12.4,
+     -16.5
+    ],
+    "artifact_db": -0.7,
+    "si_sdr_vs_each_source": [
+     0.28,
+     -15.71,
+     -19.75
+    ],
+    "si_sdr_enhanced": -0.15,
+    "leakage_db_enhanced": [
+     -13.7,
+     -17.5
+    ]
+   },
+   {
+    "speaker": 2,
+    "source": 2,
+    "grid_speaker": "s2",
+    "visible_fraction": 1.0,
+    "tracklets": [
+     3
+    ],
+    "si_sdr": 0.3,
+    "si_sdr_mixture": -3.0,
+    "si_sdri": 3.3,
+    "leakage_db": [
+     -4.6,
+     -15.7
+    ],
+    "artifact_db": -2.6,
+    "si_sdr_vs_each_source": [
+     -6.9,
+     0.3,
+     -18.09
+    ],
+    "si_sdr_enhanced": 0.14,
+    "leakage_db_enhanced": [
+     -5.0,
+     -16.9
+    ]
+   },
+   {
+    "speaker": 3,
+    "source": 3,
+    "grid_speaker": "s20",
+    "visible_fraction": 1.0,
+    "tracklets": [
+     2
+    ],
+    "si_sdr": 3.65,
+    "si_sdr_mixture": -2.92,
+    "si_sdri": 6.57,
+    "leakage_db": [
+     -22.1,
+     -16.8
+    ],
+    "artifact_db": -3.9,
+    "si_sdr_vs_each_source": [
+     -25.12,
+     -17.69,
+     3.65
+    ],
+    "si_sdr_enhanced": 3.68,
+    "leakage_db_enhanced": [
+     -25.6,
+     -19.6
+    ]
+   }
+  ],
+  "mean_si_sdri": 4.48,
+  "mean_si_sdr": 1.41
+ },
+ "S07_music": {
+  "scenario": "S07_music",
+  "title": "Three speakers + music bed (synthetic) at 5 dB",
+  "classification": "SYNTHETIC MIXTURE",
+  "tests": [
+   "T09"
+  ],
+  "seconds": 16.0,
+  "noise": {
+   "kind": "music",
+   "snr_db": 5,
+   "source": "synthetic instrumental bed (no vocals)"
+  },
+  "speakers_expected": 3,
+  "speakers_detected": 3,
+  "association_unique": true,
+  "session": "20261223-073742-57196b",
+  "device": "mps",
+  "wall_seconds": 16.23,
+  "timings_s": {
+   "probe": 0.038,
+   "decode": 0.047,
+   "preview": 0.389,
+   "tracking": 8.295,
+   "extract": 4.415,
+   "derive": 3.039
+  },
+  "rtf_per_speaker": [
+   0.0947,
+   0.0902,
+   0.0907
+  ],
+  "identity_state_counts": {
+   "VERIFIED": 14,
+   "MISMATCH": 1
+  },
+  "voiceprint_similarity": [
+   [
+    1.0,
+    0.0736,
+    0.0352
+   ],
+   [
+    0.0736,
+    1.0,
+    0.2785
+   ],
+   [
+    0.0352,
+    0.2785,
+    1.0
+   ]
+  ],
+  "tracking_merges": [],
+  "faces_hist": [
+   0,
+   0,
+   12,
+   388
+  ],
+  "rows": [
+   {
+    "speaker": 1,
+    "source": 1,
+    "grid_speaker": "s1",
+    "visible_fraction": 0.97,
+    "tracklets": [
+     1
+    ],
+    "si_sdr": -1.96,
+    "si_sdr_mixture": -4.82,
+    "si_sdri": 2.86,
+    "leakage_db": [
+     -16.3,
+     -7.6
+    ],
+    "artifact_db": 1.3,
+    "noise_db": -17.0,
+    "si_sdr_vs_each_source": [
+     -1.96,
+     -19.7,
+     -11.48
+    ],
+    "si_sdr_enhanced": -2.07,
+    "leakage_db_enhanced": [
+     -18.6,
+     -8.5
+    ],
+    "noise_db_enhanced": -20.4
+   },
+   {
+    "speaker": 2,
+    "source": 2,
+    "grid_speaker": "s4",
+    "visible_fraction": 1.0,
+    "tracklets": [
+     2
+    ],
+    "si_sdr": 1.49,
+    "si_sdr_mixture": -4.46,
+    "si_sdri": 5.95,
+    "leakage_db": [
+     -23.8,
+     -5.5
+    ],
+    "artifact_db": -3.7,
+    "noise_db": -29.2,
+    "si_sdr_vs_each_source": [
+     -26.17,
+     1.49,
+     -6.85
+    ],
+    "si_sdr_enhanced": 1.38,
+    "leakage_db_enhanced": [
+     -24.0,
+     -5.4
+    ],
+    "noise_db_enhanced": -29.6
+   },
+   {
+    "speaker": 3,
+    "source": 3,
+    "grid_speaker": "s20",
+    "visible_fraction": 1.0,
+    "tracklets": [
+     3
+    ],
+    "si_sdr": 0.75,
+    "si_sdr_mixture": -4.69,
+    "si_sdri": 5.44,
+    "leakage_db": [
+     -21.6,
+     -11.0
+    ],
+    "artifact_db": -1.2,
+    "noise_db": -24.5,
+    "si_sdr_vs_each_source": [
+     -25.15,
+     -13.11,
+     0.75
+    ],
+    "si_sdr_enhanced": 0.62,
+    "leakage_db_enhanced": [
+     -24.6,
+     -12.3
+    ],
+    "noise_db_enhanced": -27.6
+   }
+  ],
+  "mean_si_sdri": 4.75,
+  "mean_si_sdr": 0.09
+ },
+ "S08_fan_keyboard": {
+  "scenario": "S08_fan_keyboard",
+  "title": "Three speakers + fan + keyboard at 5 dB",
+  "classification": "SYNTHETIC MIXTURE",
+  "tests": [
+   "T10"
+  ],
+  "seconds": 16.0,
+  "noise": {
+   "kind": "fan_keyboard",
+   "snr_db": 5,
+   "source": "synthetic fan + real ESC-50 keyboard"
+  },
+  "speakers_expected": 3,
+  "speakers_detected": 3,
+  "association_unique": true,
+  "session": "20261223-073759-f5fafa",
+  "device": "mps",
+  "wall_seconds": 16.8,
+  "timings_s": {
+   "probe": 0.038,
+   "decode": 0.047,
+   "preview": 0.411,
+   "tracking": 8.401,
+   "extract": 4.699,
+   "derive": 3.194
+  },
+  "rtf_per_speaker": [
+   0.108,
+   0.0931,
+   0.0921
+  ],
+  "identity_state_counts": {
+   "VERIFIED": 15
+  },
+  "voiceprint_similarity": [
+   [
+    1.0,
+    0.0107,
+    0.008
+   ],
+   [
+    0.0107,
+    1.0,
+    0.3787
+   ],
+   [
+    0.008,
+    0.3787,
+    1.0
+   ]
+  ],
+  "tracking_merges": [],
+  "faces_hist": [
+   0,
+   0,
+   12,
+   388
+  ],
+  "rows": [
+   {
+    "speaker": 1,
+    "source": 1,
+    "grid_speaker": "s1",
+    "visible_fraction": 0.97,
+    "tracklets": [
+     1
+    ],
+    "si_sdr": 6.38,
+    "si_sdr_mixture": -4.83,
+    "si_sdri": 11.21,
+    "leakage_db": [
+     -24.8,
+     -19.7
+    ],
+    "artifact_db": -6.9,
+    "noise_db": -19.1,
+    "si_sdr_vs_each_source": [
+     6.38,
+     -24.81,
+     -21.38
+    ],
+    "si_sdr_enhanced": 6.49,
+    "leakage_db_enhanced": [
+     -26.5,
+     -20.8
+    ],
+    "noise_db_enhanced": -22.6
+   },
+   {
+    "speaker": 2,
+    "source": 2,
+    "grid_speaker": "s4",
+    "visible_fraction": 1.0,
+    "tracklets": [
+     2
+    ],
+    "si_sdr": 1.69,
+    "si_sdr_mixture": -4.55,
+    "si_sdri": 6.24,
+    "leakage_db": [
+     -22.4,
+     -5.8
+    ],
+    "artifact_db": -3.8,
+    "noise_db": -26.7,
+    "si_sdr_vs_each_source": [
+     -24.7,
+     1.69,
+     -7.13
+    ],
+    "si_sdr_enhanced": 1.54,
+    "leakage_db_enhanced": [
+     -22.7,
+     -5.7
+    ],
+    "noise_db_enhanced": -28.6
+   },
+   {
+    "speaker": 3,
+    "source": 3,
+    "grid_speaker": "s20",
+    "visible_fraction": 1.0,
+    "tracklets": [
+     3
+    ],
+    "si_sdr": 0.56,
+    "si_sdr_mixture": -4.66,
+    "si_sdri": 5.22,
+    "leakage_db": [
+     -19.7,
+     -11.6
+    ],
+    "artifact_db": -1.0,
+    "noise_db": -23.6,
+    "si_sdr_vs_each_source": [
+     -23.2,
+     -13.79,
+     0.56
+    ],
+    "si_sdr_enhanced": 0.45,
+    "leakage_db_enhanced": [
+     -24.1,
+     -13.0
+    ],
+    "noise_db_enhanced": -29.0
+   }
+  ],
+  "mean_si_sdri": 7.56,
+  "mean_si_sdr": 2.88
+ },
+ "S09_cafe": {
+  "scenario": "S09_cafe",
+  "title": "Three speakers + cafe babble at 5 dB",
+  "classification": "SYNTHETIC MIXTURE",
+  "tests": [
+   "T10"
+  ],
+  "seconds": 16.0,
+  "noise": {
+   "kind": "cafe",
+   "snr_db": 5,
+   "source": "synthetic babble from 12 other GRID clips (cafe proxy)"
+  },
+  "speakers_expected": 3,
+  "speakers_detected": 3,
+  "association_unique": true,
+  "session": "20261223-073816-620ed1",
+  "device": "mps",
+  "wall_seconds": 17.22,
+  "timings_s": {
+   "probe": 0.038,
+   "decode": 0.047,
+   "preview": 0.529,
+   "tracking": 8.407,
+   "extract": 4.896,
+   "derive": 3.299
+  },
+  "rtf_per_speaker": [
+   0.1215,
+   0.0926,
+   0.0915
+  ],
+  "identity_state_counts": {
+   "VERIFIED": 14,
+   "UNCERTAIN": 1
+  },
+  "voiceprint_similarity": [
+   [
+    1.0,
+    0.1363,
+    0.1179
+   ],
+   [
+    0.1363,
+    1.0,
+    0.3743
+   ],
+   [
+    0.1179,
+    0.3743,
+    1.0
+   ]
+  ],
+  "tracking_merges": [],
+  "faces_hist": [
+   0,
+   0,
+   12,
+   388
+  ],
+  "rows": [
+   {
+    "speaker": 1,
+    "source": 1,
+    "grid_speaker": "s1",
+    "visible_fraction": 0.97,
+    "tracklets": [
+     1
+    ],
+    "si_sdr": 6.16,
+    "si_sdr_mixture": -4.85,
+    "si_sdri": 11.01,
+    "leakage_db": [
+     -23.9,
+     -19.8
+    ],
+    "artifact_db": -6.8,
+    "noise_db": -18.0,
+    "si_sdr_vs_each_source": [
+     6.16,
+     -23.99,
+     -21.45
+    ],
+    "si_sdr_enhanced": 6.18,
+    "leakage_db_enhanced": [
+     -24.6,
+     -20.3
+    ],
+    "noise_db_enhanced": -19.3
+   },
+   {
+    "speaker": 2,
+    "source": 2,
+    "grid_speaker": "s4",
+    "visible_fraction": 1.0,
+    "tracklets": [
+     2
+    ],
+    "si_sdr": 0.9,
+    "si_sdr_mixture": -4.56,
+    "si_sdri": 5.46,
+    "leakage_db": [
+     -24.0,
+     -5.5
+    ],
+    "artifact_db": -2.8,
+    "noise_db": -20.2,
+    "si_sdr_vs_each_source": [
+     -26.72,
+     0.9,
+     -7.22
+    ],
+    "si_sdr_enhanced": 0.75,
+    "leakage_db_enhanced": [
+     -25.5,
+     -5.8
+    ],
+    "noise_db_enhanced": -21.5
+   },
+   {
+    "speaker": 3,
+    "source": 3,
+    "grid_speaker": "s20",
+    "visible_fraction": 1.0,
+    "tracklets": [
+     3
+    ],
+    "si_sdr": 0.04,
+    "si_sdr_mixture": -4.61,
+    "si_sdri": 4.65,
+    "leakage_db": [
+     -19.9,
+     -12.5
+    ],
+    "artifact_db": -0.4,
+    "noise_db": -17.2,
+    "si_sdr_vs_each_source": [
+     -23.79,
+     -14.98,
+     0.04
+    ],
+    "si_sdr_enhanced": -0.22,
+    "leakage_db_enhanced": [
+     -23.6,
+     -14.3
+    ],
+    "noise_db_enhanced": -21.0
+   }
+  ],
+  "mean_si_sdri": 7.04,
+  "mean_si_sdr": 2.37
+ },
+ "S10_swap": {
+  "scenario": "S10_swap",
+  "title": "Speakers 1 and 3 swap seats at 7-9 s",
+  "classification": "SYNTHETIC MIXTURE",
+  "tests": [
+   "T11"
+  ],
+  "seconds": 16.0,
+  "noise": null,
+  "speakers_expected": 3,
+  "speakers_detected": 3,
+  "association_unique": true,
+  "session": "20261223-073833-8b7638",
+  "device": "mps",
+  "wall_seconds": 17.38,
+  "timings_s": {
+   "probe": 0.036,
+   "decode": 0.04,
+   "preview": 0.486,
+   "tracking": 8.409,
+   "extract": 4.942,
+   "derive": 3.466
+  },
+  "rtf_per_speaker": [
+   0.125,
+   0.0915,
+   0.092
+  ],
+  "identity_state_counts": {
+   "VERIFIED": 15
+  },
+  "voiceprint_similarity": [
+   [
+    1.0,
+    0.0716,
+    0.0243
+   ],
+   [
+    0.0716,
+    1.0,
+    0.2536
+   ],
+   [
+    0.0243,
+    0.2536,
+    1.0
+   ]
+  ],
+  "tracking_merges": [],
+  "faces_hist": [
+   0,
+   14,
+   12,
+   374
+  ],
+  "rows": [
+   {
+    "speaker": 1,
+    "source": 1,
+    "grid_speaker": "s1",
+    "visible_fraction": 0.935,
+    "tracklets": [
+     1
+    ],
+    "si_sdr": 7.95,
+    "si_sdr_mixture": -3.1,
+    "si_sdri": 11.05,
+    "leakage_db": [
+     -25.9,
+     -18.9
+    ],
+    "artifact_db": -8.4,
+    "si_sdr_vs_each_source": [
+     7.95,
+     -25.49,
+     -20.24
+    ],
+    "si_sdr_enhanced": 7.82,
+    "leakage_db_enhanced": [
+     -26.4,
+     -19.2
+    ],
+    "swap_pre_si_sdr": 9.09,
+    "swap_post_si_sdr": 7.48,
+    "swap_post_vs_each": [
+     7.48,
+     -24.21,
+     -18.79
+    ]
+   },
+   {
+    "speaker": 2,
+    "source": 2,
+    "grid_speaker": "s4",
+    "visible_fraction": 0.965,
+    "tracklets": [
+     2
+    ],
+    "si_sdr": 2.01,
+    "si_sdr_mixture": -2.83,
+    "si_sdri": 4.84,
+    "leakage_db": [
+     -24.6,
+     -5.9
+    ],
+    "artifact_db": -4.2,
+    "si_sdr_vs_each_source": [
+     -26.74,
+     2.01,
+     -7.14
+    ],
+    "si_sdr_enhanced": 1.92,
+    "leakage_db_enhanced": [
+     -24.8,
+     -6.0
+    ],
+    "swap_pre_si_sdr": 3.37,
+    "swap_post_si_sdr": -0.31,
+    "swap_post_vs_each": [
+     -34.66,
+     -0.31,
+     -4.49
+    ]
+   },
+   {
+    "speaker": 3,
+    "source": 3,
+    "grid_speaker": "s20",
+    "visible_fraction": 1.0,
+    "tracklets": [
+     3
+    ],
+    "si_sdr": 0.78,
+    "si_sdr_mixture": -3.02,
+    "si_sdri": 3.8,
+    "leakage_db": [
+     -22.1,
+     -14.0
+    ],
+    "artifact_db": -1.0,
+    "si_sdr_vs_each_source": [
+     -25.76,
+     -16.01,
+     0.78
+    ],
+    "si_sdr_enhanced": 0.57,
+    "leakage_db_enhanced": [
+     -24.7,
+     -15.0
+    ],
+    "swap_pre_si_sdr": 0.43,
+    "swap_post_si_sdr": 1.42,
+    "swap_post_vs_each": [
+     -26.82,
+     -15.08,
+     1.42
+    ]
+   }
+  ],
+  "mean_si_sdri": 6.56,
+  "mean_si_sdr": 3.58
+ },
+ "S11_occlusion": {
+  "scenario": "S11_occlusion",
+  "title": "Speaker 2 mouth covered 5-9 s",
+  "classification": "SYNTHETIC MIXTURE",
+  "tests": [
+   "T12",
+   "T13"
+  ],
+  "seconds": 16.0,
+  "noise": null,
+  "speakers_expected": 3,
+  "speakers_detected": 3,
+  "association_unique": true,
+  "session": "20261223-073851-c6cb82",
+  "device": "mps",
+  "wall_seconds": 17.43,
+  "timings_s": {
+   "probe": 0.038,
+   "decode": 0.044,
+   "preview": 0.493,
+   "tracking": 8.343,
+   "extract": 5.158,
+   "derive": 3.353
+  },
+  "rtf_per_speaker": [
+   0.138,
+   0.0913,
+   0.0924
+  ],
+  "identity_state_counts": {
+   "VERIFIED": 14,
+   "UNCERTAIN": 1
+  },
+  "voiceprint_similarity": [
+   [
+    1.0,
+    0.1197,
+    0.0441
+   ],
+   [
+    0.1197,
+    1.0,
+    0.2014
+   ],
+   [
+    0.0441,
+    0.2014,
+    1.0
+   ]
+  ],
+  "tracking_merges": [],
+  "faces_hist": [
+   0,
+   12,
+   88,
+   300
+  ],
+  "rows": [
+   {
+    "speaker": 1,
+    "source": 1,
+    "grid_speaker": "s1",
+    "visible_fraction": 0.97,
+    "tracklets": [
+     1
+    ],
+    "si_sdr": 8.12,
+    "si_sdr_mixture": -3.1,
+    "si_sdri": 11.22,
+    "leakage_db": [
+     -25.0,
+     -18.8
+    ],
+    "artifact_db": -8.6,
+    "si_sdr_vs_each_source": [
+     8.12,
+     -24.63,
+     -20.13
+    ],
+    "si_sdr_enhanced": 7.96,
+    "leakage_db_enhanced": [
+     -25.4,
+     -19.1
+    ]
+   },
+   {
+    "speaker": 2,
+    "source": 2,
+    "grid_speaker": "s4",
+    "visible_fraction": 0.75,
+    "tracklets": [
+     2
+    ],
+    "si_sdr": 0.54,
+    "si_sdr_mixture": -2.83,
+    "si_sdri": 3.37,
+    "leakage_db": [
+     -25.4,
+     -5.4
+    ],
+    "artifact_db": -2.2,
+    "si_sdr_vs_each_source": [
+     -28.18,
+     0.54,
+     -7.27
+    ],
+    "si_sdr_enhanced": 0.48,
+    "leakage_db_enhanced": [
+     -25.7,
+     -5.5
+    ],
+    "occlude_window_si_sdr": 0.23,
+    "occlude_outside_si_sdr": 1.12
+   },
+   {
+    "speaker": 3,
+    "source": 3,
+    "grid_speaker": "s20",
+    "visible_fraction": 1.0,
+    "tracklets": [
+     3
+    ],
+    "si_sdr": 0.83,
+    "si_sdr_mixture": -3.02,
+    "si_sdri": 3.85,
+    "leakage_db": [
+     -22.2,
+     -13.8
+    ],
+    "artifact_db": -1.1,
+    "si_sdr_vs_each_source": [
+     -25.89,
+     -15.88,
+     0.83
+    ],
+    "si_sdr_enhanced": 0.64,
+    "leakage_db_enhanced": [
+     -24.7,
+     -14.9
+    ]
+   }
+  ],
+  "mean_si_sdri": 6.15,
+  "mean_si_sdr": 3.16
+ },
+ "S12_exit_return": {
+  "scenario": "S12_exit_return",
+  "title": "Speaker 3 leaves 6-11 s, returns",
+  "classification": "SYNTHETIC MIXTURE",
+  "tests": [
+   "T14",
+   "T15"
+  ],
+  "seconds": 16.0,
+  "noise": null,
+  "speakers_expected": 3,
+  "speakers_detected": 3,
+  "association_unique": true,
+  "session": "20261223-073908-8f1ab1",
+  "device": "mps",
+  "wall_seconds": 16.88,
+  "timings_s": {
+   "probe": 0.037,
+   "decode": 0.046,
+   "preview": 0.536,
+   "tracking": 7.871,
+   "extract": 5.048,
+   "derive": 3.343
+  },
+  "rtf_per_speaker": [
+   0.131,
+   0.092,
+   0.092
+  ],
+  "identity_state_counts": {
+   "VERIFIED": 13,
+   "SILENT": 2
+  },
+  "voiceprint_similarity": [
+   [
+    1.0,
+    0.1021,
+    0.0073
+   ],
+   [
+    0.1021,
+    1.0,
+    0.2572
+   ],
+   [
+    0.0073,
+    0.2572,
+    1.0
+   ]
+  ],
+  "tracking_merges": [],
+  "faces_hist": [
+   0,
+   10,
+   117,
+   273
+  ],
+  "rows": [
+   {
+    "speaker": 1,
+    "source": 1,
+    "grid_speaker": "s1",
+    "visible_fraction": 0.97,
+    "tracklets": [
+     1
+    ],
+    "si_sdr": 8.07,
+    "si_sdr_mixture": -3.1,
+    "si_sdri": 11.17,
+    "leakage_db": [
+     -25.0,
+     -18.8
+    ],
+    "artifact_db": -8.6,
+    "si_sdr_vs_each_source": [
+     8.07,
+     -24.68,
+     -20.14
+    ],
+    "si_sdr_enhanced": 7.92,
+    "leakage_db_enhanced": [
+     -25.4,
+     -19.1
+    ]
+   },
+   {
+    "speaker": 2,
+    "source": 2,
+    "grid_speaker": "s4",
+    "visible_fraction": 1.0,
+    "tracklets": [
+     2
+    ],
+    "si_sdr": 2.01,
+    "si_sdr_mixture": -2.83,
+    "si_sdri": 4.84,
+    "leakage_db": [
+     -24.6,
+     -5.9
+    ],
+    "artifact_db": -4.2,
+    "si_sdr_vs_each_source": [
+     -26.72,
+     2.01,
+     -7.1
+    ],
+    "si_sdr_enhanced": 1.92,
+    "leakage_db_enhanced": [
+     -24.8,
+     -5.9
+    ]
+   },
+   {
+    "speaker": 3,
+    "source": 3,
+    "grid_speaker": "s20",
+    "visible_fraction": 0.6875,
+    "tracklets": [
+     3
+    ],
+    "si_sdr": -2.84,
+    "si_sdr_mixture": -3.02,
+    "si_sdri": 0.18,
+    "leakage_db": [
+     -23.7,
+     -15.9
+    ],
+    "artifact_db": 2.8,
+    "si_sdr_vs_each_source": [
+     -29.64,
+     -19.89,
+     -2.84
+    ],
+    "si_sdr_enhanced": -3.02,
+    "leakage_db_enhanced": [
+     -26.9,
+     -16.8
+    ],
+    "exit_window_si_sdr": -14.27,
+    "exit_outside_si_sdr": -0.71
+   }
+  ],
+  "mean_si_sdri": 5.4,
+  "mean_si_sdr": 2.41
+ },
+ "S13_snr_0": {
+  "scenario": "S13_snr_0",
+  "title": "Three speakers + cafe babble at 0 dB",
+  "classification": "SYNTHETIC MIXTURE",
+  "tests": [],
+  "seconds": 16.0,
+  "noise": {
+   "kind": "cafe",
+   "snr_db": 0,
+   "source": "synthetic babble from 12 other GRID clips (cafe proxy)"
+  },
+  "speakers_expected": 3,
+  "speakers_detected": 3,
+  "association_unique": true,
+  "session": "20261223-073925-e0e62f",
+  "device": "mps",
+  "wall_seconds": 17.09,
+  "timings_s": {
+   "probe": 0.038,
+   "decode": 0.041,
+   "preview": 0.44,
+   "tracking": 8.389,
+   "extract": 4.969,
+   "derive": 3.211
+  },
+  "rtf_per_speaker": [
+   0.1274,
+   0.0916,
+   0.0912
+  ],
+  "identity_state_counts": {
+   "VERIFIED": 12,
+   "UNCERTAIN": 2,
+   "MISMATCH": 1
+  },
+  "voiceprint_similarity": [
+   [
+    1.0,
+    0.1421,
+    0.1127
+   ],
+   [
+    0.1421,
+    1.0,
+    0.3858
+   ],
+   [
+    0.1127,
+    0.3858,
+    1.0
+   ]
+  ],
+  "tracking_merges": [],
+  "faces_hist": [
+   0,
+   0,
+   12,
+   388
+  ],
+  "rows": [
+   {
+    "speaker": 1,
+    "source": 1,
+    "grid_speaker": "s1",
+    "visible_fraction": 0.97,
+    "tracklets": [
+     1
+    ],
+    "si_sdr": 3.58,
+    "si_sdr_mixture": -7.19,
+    "si_sdri": 10.77,
+    "leakage_db": [
+     -22.4,
+     -18.7
+    ],
+    "artifact_db": -4.3,
+    "noise_db": -13.1,
+    "si_sdr_vs_each_source": [
+     3.58,
+     -23.27,
+     -20.78
+    ],
+    "si_sdr_enhanced": 3.82,
+    "leakage_db_enhanced": [
+     -24.0,
+     -19.7
+    ],
+    "noise_db_enhanced": -15.1
+   },
+   {
+    "speaker": 2,
+    "source": 2,
+    "grid_speaker": "s4",
+    "visible_fraction": 1.0,
+    "tracklets": [
+     2
+    ],
+    "si_sdr": -1.1,
+    "si_sdr_mixture": -6.88,
+    "si_sdri": 5.78,
+    "leakage_db": [
+     -24.4,
+     -4.5
+    ],
+    "artifact_db": -0.4,
+    "noise_db": -14.8,
+    "si_sdr_vs_each_source": [
+     -28.31,
+     -1.1,
+     -7.25
+    ],
+    "si_sdr_enhanced": -1.06,
+    "leakage_db_enhanced": [
+     -28.1,
+     -5.3
+    ],
+    "noise_db_enhanced": -16.9
+   },
+   {
+    "speaker": 3,
+    "source": 3,
+    "grid_speaker": "s20",
+    "visible_fraction": 1.0,
+    "tracklets": [
+     3
+    ],
+    "si_sdr": -2.01,
+    "si_sdr_mixture": -6.85,
+    "si_sdri": 4.84,
+    "leakage_db": [
+     -15.5,
+     -11.6
+    ],
+    "artifact_db": 1.6,
+    "noise_db": -11.3,
+    "si_sdr_vs_each_source": [
+     -20.18,
+     -15.23,
+     -2.01
+    ],
+    "si_sdr_enhanced": -2.14,
+    "leakage_db_enhanced": [
+     -17.8,
+     -13.5
+    ],
+    "noise_db_enhanced": -14.7
+   }
+  ],
+  "mean_si_sdri": 7.13,
+  "mean_si_sdr": 0.16
+ },
+ "S14_snr_10": {
+  "scenario": "S14_snr_10",
+  "title": "Three speakers + cafe babble at 10 dB",
+  "classification": "SYNTHETIC MIXTURE",
+  "tests": [],
+  "seconds": 16.0,
+  "noise": {
+   "kind": "cafe",
+   "snr_db": 10,
+   "source": "synthetic babble from 12 other GRID clips (cafe proxy)"
+  },
+  "speakers_expected": 3,
+  "speakers_detected": 3,
+  "association_unique": true,
+  "session": "20261223-073942-44a4af",
+  "device": "mps",
+  "wall_seconds": 17.39,
+  "timings_s": {
+   "probe": 0.037,
+   "decode": 0.047,
+   "preview": 0.477,
+   "tracking": 8.478,
+   "extract": 5.069,
+   "derive": 3.279
+  },
+  "rtf_per_speaker": [
+   0.1326,
+   0.0922,
+   0.0915
+  ],
+  "identity_state_counts": {
+   "VERIFIED": 15
+  },
+  "voiceprint_similarity": [
+   [
+    1.0,
+    0.0719,
+    0.1199
+   ],
+   [
+    0.0719,
+    1.0,
+    0.3585
+   ],
+   [
+    0.1199,
+    0.3585,
+    1.0
+   ]
+  ],
+  "tracking_merges": [],
+  "faces_hist": [
+   0,
+   0,
+   12,
+   388
+  ],
+  "rows": [
+   {
+    "speaker": 1,
+    "source": 1,
+    "grid_speaker": "s1",
+    "visible_fraction": 0.97,
+    "tracklets": [
+     1
+    ],
+    "si_sdr": 7.31,
+    "si_sdr_mixture": -3.75,
+    "si_sdri": 11.06,
+    "leakage_db": [
+     -24.2,
+     -20.1
+    ],
+    "artifact_db": -7.9,
+    "noise_db": -21.1,
+    "si_sdr_vs_each_source": [
+     7.31,
+     -24.06,
+     -21.53
+    ],
+    "si_sdr_enhanced": 7.3,
+    "leakage_db_enhanced": [
+     -25.1,
+     -20.6
+    ],
+    "noise_db_enhanced": -22.8
+   },
+   {
+    "speaker": 2,
+    "source": 2,
+    "grid_speaker": "s4",
+    "visible_fraction": 1.0,
+    "tracklets": [
+     2
+    ],
+    "si_sdr": 1.59,
+    "si_sdr_mixture": -3.46,
+    "si_sdri": 5.05,
+    "leakage_db": [
+     -24.0,
+     -5.6
+    ],
+    "artifact_db": -3.8,
+    "noise_db": -23.5,
+    "si_sdr_vs_each_source": [
+     -26.42,
+     1.59,
+     -7.01
+    ],
+    "si_sdr_enhanced": 1.48,
+    "leakage_db_enhanced": [
+     -24.2,
+     -5.6
+    ],
+    "noise_db_enhanced": -23.7
+   },
+   {
+    "speaker": 3,
+    "source": 3,
+    "grid_speaker": "s20",
+    "visible_fraction": 1.0,
+    "tracklets": [
+     3
+    ],
+    "si_sdr": 0.92,
+    "si_sdr_mixture": -3.57,
+    "si_sdri": 4.49,
+    "leakage_db": [
+     -21.9,
+     -12.3
+    ],
+    "artifact_db": -1.3,
+    "noise_db": -20.6,
+    "si_sdr_vs_each_source": [
+     -25.56,
+     -14.38,
+     0.92
+    ],
+    "si_sdr_enhanced": 0.8,
+    "leakage_db_enhanced": [
+     -25.2,
+     -14.0
+    ],
+    "noise_db_enhanced": -23.9
+   }
+  ],
+  "mean_si_sdri": 6.87,
+  "mean_si_sdr": 3.27
+ },
+ "S15_snr_20": {
+  "scenario": "S15_snr_20",
+  "title": "Three speakers + cafe babble at 20 dB",
+  "classification": "SYNTHETIC MIXTURE",
+  "tests": [],
+  "seconds": 16.0,
+  "noise": {
+   "kind": "cafe",
+   "snr_db": 20,
+   "source": "synthetic babble from 12 other GRID clips (cafe proxy)"
+  },
+  "speakers_expected": 3,
+  "speakers_detected": 3,
+  "association_unique": true,
+  "session": "20261223-074000-c7db1d",
+  "device": "mps",
+  "wall_seconds": 17.64,
+  "timings_s": {
+   "probe": 0.038,
+   "decode": 0.05,
+   "preview": 0.469,
+   "tracking": 8.531,
+   "extract": 4.996,
+   "derive": 3.55
+  },
+  "rtf_per_speaker": [
+   0.1277,
+   0.0922,
+   0.0919
+  ],
+  "identity_state_counts": {
+   "VERIFIED": 15
+  },
+  "voiceprint_similarity": [
+   [
+    1.0,
+    0.1216,
+    0.077
+   ],
+   [
+    0.1216,
+    1.0,
+    0.2399
+   ],
+   [
+    0.077,
+    0.2399,
+    1.0
+   ]
+  ],
+  "tracking_merges": [],
+  "faces_hist": [
+   0,
+   0,
+   12,
+   388
+  ],
+  "rows": [
+   {
+    "speaker": 1,
+    "source": 1,
+    "grid_speaker": "s1",
+    "visible_fraction": 0.97,
+    "tracklets": [
+     1
+    ],
+    "si_sdr": 8.0,
+    "si_sdr_mixture": -3.18,
+    "si_sdri": 11.18,
+    "leakage_db": [
+     -24.1,
+     -19.1
+    ],
+    "artifact_db": -8.5,
+    "noise_db": -26.9,
+    "si_sdr_vs_each_source": [
+     8.0,
+     -23.89,
+     -20.39
+    ],
+    "si_sdr_enhanced": 7.81,
+    "leakage_db_enhanced": [
+     -25.2,
+     -19.9
+    ],
+    "noise_db_enhanced": -29.9
+   },
+   {
+    "speaker": 2,
+    "source": 2,
+    "grid_speaker": "s4",
+    "visible_fraction": 1.0,
+    "tracklets": [
+     2
+    ],
+    "si_sdr": 1.84,
+    "si_sdr_mixture": -2.9,
+    "si_sdri": 4.74,
+    "leakage_db": [
+     -24.0,
+     -5.6
+    ],
+    "artifact_db": -4.2,
+    "noise_db": -29.2,
+    "si_sdr_vs_each_source": [
+     -26.29,
+     1.84,
+     -6.83
+    ],
+    "si_sdr_enhanced": 1.73,
+    "leakage_db_enhanced": [
+     -24.2,
+     -5.6
+    ],
+    "noise_db_enhanced": -29.7
+   },
+   {
+    "speaker": 3,
+    "source": 3,
+    "grid_speaker": "s20",
+    "visible_fraction": 1.0,
+    "tracklets": [
+     3
+    ],
+    "si_sdr": 1.18,
+    "si_sdr_mixture": -3.07,
+    "si_sdri": 4.25,
+    "leakage_db": [
+     -21.9,
+     -13.3
+    ],
+    "artifact_db": -1.5,
+    "noise_db": -28.4,
+    "si_sdr_vs_each_source": [
+     -25.38,
+     -15.17,
+     1.18
+    ],
+    "si_sdr_enhanced": 1.06,
+    "leakage_db_enhanced": [
+     -25.4,
+     -14.9
+    ],
+    "noise_db_enhanced": -33.9
+   }
+  ],
+  "mean_si_sdri": 6.72,
+  "mean_si_sdr": 3.67
+ }
+}

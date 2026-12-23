@@ -1,0 +1,47 @@
+/* PHANTOM design tokens — electrical-industrial neo-brutalism.
+   Reusable across future PHANTOM experiments: import this file and components.css. */
+:root {
+  --lime: #D7FF38;
+  --black: #181818;
+  --concrete: #EAECE7;
+  --blue: #76B8FF;
+  --violet: #C3AEFF;
+  --red: #FF6464;
+  --white: #FFFFFF;
+  --ink-2: #3a3a36;
+  --concrete-2: #DCDED7;
+  --concrete-3: #C9CBC3;
+  --black-2: #232323;
+  --black-3: #2E2E2E;
+
+  --spk-1: var(--lime);
+  --spk-2: var(--blue);
+  --spk-3: var(--violet);
+  --spk-4: #FF9F5A;
+  --spk-5: #5AF2C8;
+  --spk-6: #FF7AC6;
+
+  --font-head: 'Poppins', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --b: 3px;            /* border weight */
+  --b-heavy: 4px;
+  --shadow: 6px 6px 0 var(--black);
+  --shadow-sm: 4px 4px 0 var(--black);
+  --shadow-lime: 6px 6px 0 var(--lime);
+  --radius: 0px;
+  --gap: 16px;
+  --gap-s: 10px;
+  --gap-l: 24px;
+
+  --fs-xs: 12px;   /* smallest allowed text */
+  --fs-s: 13px;
+  --fs-m: 15px;
+  --fs-l: 18px;
+  --fs-xl: 24px;
+  --fs-2xl: 34px;
+  --fs-3xl: 52px;
+  --fs-mega: 88px;
+
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}

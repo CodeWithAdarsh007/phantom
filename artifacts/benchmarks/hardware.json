@@ -1,0 +1,266 @@
+{
+ "classification": "MEASUREMENT on SYNTHETIC input",
+ "machine": "Apple M4 \u00b7 17.2 GB \u00b7 macOS 27.2.1",
+ "system": {
+  "chip": "Apple M4",
+  "ram_gb": 17.2,
+  "macos": "27.2.1",
+  "python": "3.11.13",
+  "torch": "2.14.1",
+  "mps_available": true,
+  "cpu_threads": 4
+ },
+ "rows": [
+  {
+   "name": "Falcon load (MPS)",
+   "value": "0.97 s",
+   "note": "checkpoint read + strict load + to(device)"
+  },
+  {
+   "name": "Falcon load (CPU)",
+   "value": "0.68 s",
+   "note": "checkpoint read + strict load + to(device)"
+  },
+  {
+   "name": "Face pipeline load (YuNet + MediaPipe)",
+   "value": "0.61 s",
+   "note": "CPU"
+  },
+  {
+   "name": "WeSpeaker load",
+   "value": "0.09 s",
+   "note": "ONNX Runtime CPU, 2 threads"
+  },
+  {
+   "name": "Falcon 2 s window (MPS)",
+   "value": "152 ms",
+   "note": "median; p95 153 ms; live hop budget 500 ms"
+  },
+  {
+   "name": "Falcon batch of 2 windows (MPS)",
+   "value": "302 ms",
+   "note": "vs 2\u00d7 single = 304 ms"
+  },
+  {
+   "name": "Falcon batch of 3 windows (MPS)",
+   "value": "429 ms",
+   "note": "vs 3\u00d7 single = 456 ms"
+  },
+  {
+   "name": "Falcon 2 s window (CPU)",
+   "value": "520 ms",
+   "note": "median; p95 652 ms; live hop budget 500 ms"
+  },
+  {
+   "name": "Face detection + landmarks, 3 faces, 1280\u00d7720",
+   "value": "20 ms",
+   "note": "per analysed frame, CPU"
+  },
+  {
+   "name": "WeSpeaker embedding of 3 s",
+   "value": "41 ms",
+   "note": "CPU"
+  },
+  {
+   "name": "Offline extraction, 1 speaker (MPS)",
+   "value": "2.2 s",
+   "note": "16 s clip \u00b7 RTF 0.137 total"
+  },
+  {
+   "name": "Offline extraction, 2 speakers (MPS)",
+   "value": "2.9 s",
+   "note": "16 s clip \u00b7 RTF 0.184 total"
+  },
+  {
+   "name": "Offline extraction, 3 speakers (MPS)",
+   "value": "4.5 s",
+   "note": "16 s clip \u00b7 RTF 0.278 total"
+  },
+  {
+   "name": "Offline extraction, 1 speaker (CPU)",
+   "value": "6.6 s",
+   "note": "16 s clip \u00b7 RTF 0.413 total"
+  },
+  {
+   "name": "Offline extraction, 2 speakers (CPU)",
+   "value": "11.6 s",
+   "note": "16 s clip \u00b7 RTF 0.726 total"
+  },
+  {
+   "name": "Offline extraction, 3 speakers (CPU)",
+   "value": "17.5 s",
+   "note": "16 s clip \u00b7 RTF 1.092 total"
+  },
+  {
+   "name": "Process RSS after loading models",
+   "value": "2204 MB",
+   "note": "227 MB before Falcon, 950 MB after Falcon on mps+cpu"
+  },
+  {
+   "name": "MPS driver memory",
+   "value": "8354 MB",
+   "note": "torch.mps.driver_allocated_memory()"
+  },
+  {
+   "name": "Thermal state before sustained run",
+   "value": "Note: No thermal warning level has been recorded; Note: No performance warning level has been recorded",
+   "note": "pmset -g therm"
+  },
+  {
+   "name": "Sustained live BALANCED, 10 min",
+   "value": "213 \u2192 236 ms",
+   "note": "Falcon window median first vs last minute \u00b7 skipped windows 0 \u00b7 degraded True"
+  },
+  {
+   "name": "Thermal state after sustained run",
+   "value": "Note: No thermal warning level has been recorded; Note: No performance warning level has been recorded",
+   "note": "pmset -g therm"
+  },
+  {
+   "name": "MPS memory, Falcon only (separate process)",
+   "value": "47 MB allocated",
+   "note": "after 3-speaker offline extraction; driver reserve 6331 MB; process RSS 450 MB. The 8.4 GB driver figure above was measured after the whole hardware suite (reserved cache, not live tensors)."
+  },
+  {
+   "name": "Sustained run: degradation",
+   "value": "transient",
+   "note": "the engine dropped to 1 face at least once (flag degraded_ever) and recovered; all 10 per-minute snapshots show degraded=false, 0 skipped windows"
+  },
+  {
+   "name": "Sustained run: Falcon window drift",
+   "value": "166 \u2192 236 ms",
+   "note": "minute 2 vs minute 9 (+42 %); pmset reported no thermal warning, so throttling is suspected but not confirmed"
+  },
+  {
+   "name": "MPS reserve after one 16 s extraction \u2192 after empty_cache()",
+   "value": "6323 \u2192 360 MB",
+   "note": "PHANTOM now releases the MPS cache after every offline extraction (same speed: 1.64 vs 1.63 s, bit-identical output)"
+  }
+ ],
+ "models": {
+  "falcon": {
+   "mps": {
+    "window_ms_median": 152.1,
+    "window_ms_p95": 153.0
+   },
+   "cpu": {
+    "window_ms_median": 520.3,
+    "window_ms_p95": 652.1
+   },
+   "latency": "MPS 152 ms / 2 s window \u00b7 CPU 520 ms / 2 s window",
+   "offline_rtf_1spk_mps": 0.137,
+   "offline_rtf_2spk_mps": 0.184,
+   "offline_rtf_3spk_mps": 0.278,
+   "offline_rtf_1spk_cpu": 0.413,
+   "offline_rtf_2spk_cpu": 0.726,
+   "offline_rtf_3spk_cpu": 1.092
+  },
+  "face_landmarker": {
+   "latency": "20 ms per 720p frame with 3 faces (two-stage, incl. YuNet)"
+  },
+  "wespeaker": {
+   "latency": "41 ms per 3 s segment (CPU)"
+  }
+ },
+ "sustained": {
+  "mode": "BALANCED (2 targets, 2 s context)",
+  "seconds": 600,
+  "per_minute": [
+   {
+    "minute": 1,
+    "infer_ms_median": 212.6,
+    "infer_ms_p95": 270.3,
+    "hop_compute_ms_median": 398.5,
+    "skipped_windows_total": 0,
+    "degraded": false,
+    "rss_mb": 746,
+    "vision_ms_median": 65.5
+   },
+   {
+    "minute": 2,
+    "infer_ms_median": 166.4,
+    "infer_ms_p95": 188.6,
+    "hop_compute_ms_median": 333.2,
+    "skipped_windows_total": 0,
+    "degraded": false,
+    "rss_mb": 468,
+    "vision_ms_median": 30.6
+   },
+   {
+    "minute": 3,
+    "infer_ms_median": 169.9,
+    "infer_ms_p95": 197.3,
+    "hop_compute_ms_median": 333.6,
+    "skipped_windows_total": 0,
+    "degraded": false,
+    "rss_mb": 487,
+    "vision_ms_median": 36.6
+   },
+   {
+    "minute": 4,
+    "infer_ms_median": 179.6,
+    "infer_ms_p95": 199.3,
+    "hop_compute_ms_median": 359.9,
+    "skipped_windows_total": 0,
+    "degraded": false,
+    "rss_mb": 425,
+    "vision_ms_median": 34.7
+   },
+   {
+    "minute": 5,
+    "infer_ms_median": 219.0,
+    "infer_ms_p95": 308.8,
+    "hop_compute_ms_median": 345.1,
+    "skipped_windows_total": 0,
+    "degraded": false,
+    "rss_mb": 384,
+    "vision_ms_median": 31.9
+   },
+   {
+    "minute": 6,
+    "infer_ms_median": 251.5,
+    "infer_ms_p95": 309.6,
+    "hop_compute_ms_median": 368.7,
+    "skipped_windows_total": 0,
+    "degraded": false,
+    "rss_mb": 302,
+    "vision_ms_median": 35.1
+   },
+   {
+    "minute": 7,
+    "infer_ms_median": 215.3,
+    "infer_ms_p95": 285.9,
+    "hop_compute_ms_median": 330.1,
+    "skipped_windows_total": 0,
+    "degraded": false,
+    "rss_mb": 385,
+    "vision_ms_median": 25.7
+   },
+   {
+    "minute": 8,
+    "infer_ms_median": 236.4,
+    "infer_ms_p95": 288.7,
+    "hop_compute_ms_median": 334.8,
+    "skipped_windows_total": 0,
+    "degraded": false,
+    "rss_mb": 413,
+    "vision_ms_median": 29.0
+   },
+   {
+    "minute": 9,
+    "infer_ms_median": 236.4,
+    "infer_ms_p95": 280.6,
+    "hop_compute_ms_median": 346.8,
+    "skipped_windows_total": 0,
+    "degraded": false,
+    "rss_mb": 422,
+    "vision_ms_median": 35.6
+   }
+  ],
+  "skipped_windows": 0,
+  "windows": 1199,
+  "degraded_ever": true,
+  "thermal_after": "Note: No thermal warning level has been recorded; Note: No performance warning level has been recorded",
+  "note": "Live engine fed in real time with the looping SYNTHETIC S03 clip; numbers are rolling medians at each minute mark."
+ }
+}

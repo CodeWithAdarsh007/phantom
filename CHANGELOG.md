@@ -1,0 +1,20 @@
+# Changelog
+
+## v0.1.0: first public release (experimental)
+
+First public release of PROJECT PHANTOM (Tech Side Quest EP.005).
+
+* Offline multi-speaker audio-visual extraction:
+  * YuNet + MediaPipe mouth crops and a multi-face tracker;
+  * Falcon per face, with chunked extraction for any clip length;
+  * WeSpeaker identity checks.
+* Dashboard pages: Video Lab mixer (fader, mute, solo, click-a-face, A/B, WAV/MP4 export), Live Studio
+  (experimental, buffered), Signal Lab, Model Stack, Benchmark Arena with synthetic scenarios and controlled
+  experiments, Transcripts (optional Whisper), Settings and Production mode.
+* Cross-platform Python scripts: `setup.py`, `start.py`, `stop.py`, `doctor.py`, `benchmark.py`. They replace
+  the earlier Bash and PowerShell scripts.
+* `PHANTOM_DEVICE=auto|cuda|mps|cpu`. Auto selection warms the model up on the chosen device and falls back
+  to the CPU on failure.
+* Security: a `Host` header check against DNS rebinding.
+* Opt-in Whisper download: `scripts/fetch_models.py --whisper`.
+* Tested on an Apple M4 (MPS and CPU). Windows and Linux: CI unit tests only. CUDA: untested.

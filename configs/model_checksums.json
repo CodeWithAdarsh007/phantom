@@ -1,0 +1,24 @@
+{
+ "_note": "Pinned SHA-256 of every model file PHANTOM downloads. setup refuses any file that does not match.",
+ "models": {
+  "falcon": {"required": true, "file": "falcon/falcon.pt", "bytes": 47156343, "sha256": "a1888b5a3484a38a68c42d1a0e73334b1f2e7924c6e6444b2cfdd27becce928c",
+             "url": "https://huggingface.co/JusperLee/Falcon/resolve/e50af93425c65dfabf15a7f6ea62991c5b632838/falcon.pt"},
+  "face_landmarker": {"required": true, "file": "mediapipe/face_landmarker.task", "bytes": 3758596, "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+             "url": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"},
+  "yunet": {"required": true, "file": "yunet/face_detection_yunet_2023mar.onnx", "bytes": 232589, "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+             "url": "https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx"},
+  "wespeaker": {"required": false, "file": "wespeaker_resnet34_lm/voxceleb_resnet34_LM.onnx", "bytes": 26530309, "sha256": "7bb2f06e9df17cdf1ef14ee8a15ab08ed28e8d0ef5054ee135741560df2ec068",
+             "url": "https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet34-LM/resolve/f0c48c298fd835726c27956a5d617bad7115627e/voxceleb_resnet34_LM.onnx"},
+  "deepfilternet3": {"required": false, "file": "deepfilternet3/deep-filter", "bytes": 27877081, "sha256": "4601e7f4e4c03e59a4c5b5000216ef3add3e808799cfccd95e14e83ea4611081", "executable": true,
+             "platform": "darwin-arm64",
+             "url": "https://github.com/Rikorose/DeepFilterNet/releases/download/v0.5.6/deep-filter-0.5.6-aarch64-apple-darwin"},
+  "tiger_tiny": {"required": false, "file": "tiger_tiny/model.safetensors", "bytes": 486224, "sha256": "16108e2f365fce49b2380e4fcc07892f5287698a9ee26d8247f83ef88e329865",
+             "url": "https://huggingface.co/JusperLee/TIGER-speech-tiny/resolve/63c431b0639a6cbe8b923a99ab2e809ee610ad33/model.safetensors"},
+  "tiger_tiny_config": {"required": false, "file": "tiger_tiny/config.json", "bytes": 247, "sha256": "09ff12671f100b376598f56ff5085be06e0a09a1ff8536eef8c8831776ff77a4",
+             "url": "https://huggingface.co/JusperLee/TIGER-speech-tiny/resolve/63c431b0639a6cbe8b923a99ab2e809ee610ad33/config.json",
+             "note": "architecture hyper-parameters for TIGER-speech tiny (same revision as the weights)"},
+  "person_segmenter": {"required": false, "group": "experiments", "file": "mediapipe/selfie_multiclass_256x256.tflite", "bytes": 16371837, "sha256": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0",
+             "url": "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/1/selfie_multiclass_256x256.tflite",
+             "note": "controlled-experiment composite generator only; never loaded by inference"}
+ }
+}

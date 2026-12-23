@@ -1,0 +1,24 @@
+{
+ "status": "DEFERRED \u2014 needs approval",
+ "classification": "FEASIBILITY STUDY (measurements on SYNTHETIC mixtures)",
+ "summary": "PHANTOM LOCK = keep extracting a person's voice when their face is hidden, using only their enrolled voiceprint. The continuity part is implemented (VOICE_LOCKED / UNCERTAIN states driven by WeSpeaker verification). Voice-only extraction needs an audio-only target-speaker-extraction model; none was downloaded overnight because the candidate checkpoints have no clear licence.",
+ "measured_need": {
+  "S11_occlusion_face_hidden_window_si_sdr_db": 0.23,
+  "S11_same_speaker_outside_window_si_sdr_db": 1.12,
+  "S12_exit_off_screen_window_si_sdr_db": -14.27,
+  "S12_same_speaker_outside_window_si_sdr_db": -0.71,
+  "note": "With the face hidden Falcon is fed a held crop; while the person is off screen their extracted track is unusable (S12)."
+ },
+ "findings": [
+  "Implemented: identity state machine with VOICE_LOCKED (face hidden, voice still verifies as the same person) and UNCERTAIN; channels are never silently relabelled.",
+  "Candidate model: WeSep (wenet-e2e) audio-only TSE conditioned on a speaker embedding. Code reported as Apache-2.0; published checkpoints ship without a standalone licence and were trained on Libri2Mix/LibriSpeech with a VoxCeleb speaker encoder (CC BY 4.0 data terms).",
+  "Not downloaded: unclear checkpoint licence and an unplanned download \u2014 both need the owner's approval per the project rules.",
+  "If approved: enrol from VERIFIED visible stretches (already computed per session), run TSE only while the face is OCCLUDED/LOST, crossfade back to Falcon on re-acquisition, label the segment VOICE-ONLY in the UI and exports.",
+  "Risk: audio-only TSE confuses similar voices (Falcon itself reaches only +2.1 dB SI-SDRi on S05 similar voices), so voice-only segments must stay visibly labelled."
+ ],
+ "sources": [
+  "https://arxiv.org/abs/2409.15799",
+  "https://huggingface.co/ferdinandl007/REAL-TSE-BSRNN-CoreML",
+  "https://github.com/wenet-e2e/wespeaker/blob/master/docs/pretrained.md"
+ ]
+}

@@ -1,0 +1,48 @@
+# --- environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+frontend/dist/
+.DS_Store
+*.log
+runtime/
+
+# --- secrets (never commit)
+.env
+.env.*
+*.pem
+*.key
+
+# --- downloaded model weights and binaries (fetched by scripts/setup.py, verified by SHA-256)
+/models/*
+!/models/README.md
+
+# --- user data, recordings, derived biometric data
+data/
+artifacts/sessions/
+production_assets/*
+!production_assets/README.md
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.m4a
+*.wav
+*.npy
+*.npz
+embeddings/
+transcripts/
+
+# --- private benchmark inputs and outputs that contain recordings
+artifacts/benchmarks/audio/
+artifacts/screenshots/private/
+
+artifacts/qa/
+artifacts/handover/
+
+# --- editor and OS clutter
+.idea/
+.vscode/
+Thumbs.db

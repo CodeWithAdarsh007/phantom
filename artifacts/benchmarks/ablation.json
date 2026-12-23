@@ -1,0 +1,113 @@
+{
+ "classification": "SYNTHETIC MIXTURE",
+ "device": "mps",
+ "scenario": "S03_three_speakers",
+ "rows": [
+  {
+   "config": "correct",
+   "mean_si_sdri": 6.66,
+   "per_speaker": [
+    11.27,
+    4.9,
+    3.81
+   ],
+   "note": "PHANTOM's own mouth crops (reference)"
+  },
+  {
+   "config": "static",
+   "mean_si_sdri": -28.03,
+   "per_speaker": [
+    -28.31,
+    -34.77,
+    -21.02
+   ],
+   "note": "one mid-clip crop repeated: face present, no lip motion"
+  },
+  {
+   "config": "wrong_face",
+   "mean_si_sdri": -17.91,
+   "per_speaker": [
+    -23.64,
+    -13.01,
+    -17.09
+   ],
+   "note": "the next speaker's crops: tests that the visual cue really steers extraction"
+  },
+  {
+   "config": "blank",
+   "mean_si_sdri": -25.36,
+   "per_speaker": [
+    -24.26,
+    -31.79,
+    -20.03
+   ],
+   "note": "flat grey crop: no visual information at all"
+  }
+ ],
+ "scenarios": {
+  "S02_two_speakers": {
+   "correct": {
+    "si_sdri_per_speaker": [
+     11.82,
+     11.8
+    ],
+    "mean_si_sdri": 11.81
+   },
+   "static": {
+    "si_sdri_per_speaker": [
+     -26.21,
+     -32.52
+    ],
+    "mean_si_sdri": -29.37
+   },
+   "wrong_face": {
+    "si_sdri_per_speaker": [
+     -27.95,
+     -27.31
+    ],
+    "mean_si_sdri": -27.63
+   },
+   "blank": {
+    "si_sdri_per_speaker": [
+     -22.33,
+     -28.4
+    ],
+    "mean_si_sdri": -25.36
+   }
+  },
+  "S03_three_speakers": {
+   "correct": {
+    "si_sdri_per_speaker": [
+     11.27,
+     4.9,
+     3.81
+    ],
+    "mean_si_sdri": 6.66
+   },
+   "static": {
+    "si_sdri_per_speaker": [
+     -28.31,
+     -34.77,
+     -21.02
+    ],
+    "mean_si_sdri": -28.03
+   },
+   "wrong_face": {
+    "si_sdri_per_speaker": [
+     -23.64,
+     -13.01,
+     -17.09
+    ],
+    "mean_si_sdri": -17.91
+   },
+   "blank": {
+    "si_sdri_per_speaker": [
+     -24.26,
+     -31.79,
+     -20.03
+    ],
+    "mean_si_sdri": -25.36
+   }
+  }
+ }
+}

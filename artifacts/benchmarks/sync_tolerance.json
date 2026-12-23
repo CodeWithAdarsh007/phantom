@@ -1,0 +1,300 @@
+{
+ "classification": "SYNTHETIC MIXTURE",
+ "device": "mps",
+ "scenario": "S03_three_speakers",
+ "rows": [
+  {
+   "offset_ms": -400,
+   "si_sdri_per_speaker": [
+    -20.37,
+    -1.65,
+    -10.83
+   ],
+   "mean_si_sdri": -10.95
+  },
+  {
+   "offset_ms": -200,
+   "si_sdri_per_speaker": [
+    -12.84,
+    -1.23,
+    -10.06
+   ],
+   "mean_si_sdri": -8.04
+  },
+  {
+   "offset_ms": -120,
+   "si_sdri_per_speaker": [
+    -15.62,
+    -10.97,
+    -6.81
+   ],
+   "mean_si_sdri": -11.13
+  },
+  {
+   "offset_ms": -80,
+   "si_sdri_per_speaker": [
+    9.82,
+    -0.65,
+    -1.63
+   ],
+   "mean_si_sdri": 2.51
+  },
+  {
+   "offset_ms": -40,
+   "si_sdri_per_speaker": [
+    11.1,
+    4.63,
+    3.17
+   ],
+   "mean_si_sdri": 6.3
+  },
+  {
+   "offset_ms": 0,
+   "si_sdri_per_speaker": [
+    11.27,
+    4.9,
+    3.81
+   ],
+   "mean_si_sdri": 6.66
+  },
+  {
+   "offset_ms": 40,
+   "si_sdri_per_speaker": [
+    4.6,
+    4.1,
+    2.57
+   ],
+   "mean_si_sdri": 3.76
+  },
+  {
+   "offset_ms": 80,
+   "si_sdri_per_speaker": [
+    1.35,
+    -14.99,
+    -2.93
+   ],
+   "mean_si_sdri": -5.52
+  },
+  {
+   "offset_ms": 120,
+   "si_sdri_per_speaker": [
+    -12.11,
+    -26.35,
+    -11.68
+   ],
+   "mean_si_sdri": -16.71
+  },
+  {
+   "offset_ms": 200,
+   "si_sdri_per_speaker": [
+    1.45,
+    -0.66,
+    -14.31
+   ],
+   "mean_si_sdri": -4.51
+  },
+  {
+   "offset_ms": 400,
+   "si_sdri_per_speaker": [
+    -14.4,
+    -4.8,
+    -13.15
+   ],
+   "mean_si_sdri": -10.78
+  }
+ ],
+ "note": "Mouth-crop sequence shifted against the audio in 40 ms steps (positive = video late). Measured on SYNTHETIC mixtures; PHANTOM corrects container offsets automatically and offers a manual offset.",
+ "scenarios": {
+  "S02_two_speakers": [
+   {
+    "offset_ms": -400,
+    "si_sdri_per_speaker": [
+     -24.83,
+     0.1
+    ],
+    "mean_si_sdri": -12.36
+   },
+   {
+    "offset_ms": -200,
+    "si_sdri_per_speaker": [
+     -6.11,
+     -0.78
+    ],
+    "mean_si_sdri": -3.45
+   },
+   {
+    "offset_ms": -120,
+    "si_sdri_per_speaker": [
+     -7.33,
+     -20.03
+    ],
+    "mean_si_sdri": -13.68
+   },
+   {
+    "offset_ms": -80,
+    "si_sdri_per_speaker": [
+     11.75,
+     5.19
+    ],
+    "mean_si_sdri": 8.47
+   },
+   {
+    "offset_ms": -40,
+    "si_sdri_per_speaker": [
+     12.32,
+     11.7
+    ],
+    "mean_si_sdri": 12.01
+   },
+   {
+    "offset_ms": 0,
+    "si_sdri_per_speaker": [
+     11.82,
+     11.8
+    ],
+    "mean_si_sdri": 11.81
+   },
+   {
+    "offset_ms": 40,
+    "si_sdri_per_speaker": [
+     0.41,
+     3.11
+    ],
+    "mean_si_sdri": 1.76
+   },
+   {
+    "offset_ms": 80,
+    "si_sdri_per_speaker": [
+     -0.36,
+     -20.24
+    ],
+    "mean_si_sdri": -10.3
+   },
+   {
+    "offset_ms": 120,
+    "si_sdri_per_speaker": [
+     -4.18,
+     -27.76
+    ],
+    "mean_si_sdri": -15.97
+   },
+   {
+    "offset_ms": 200,
+    "si_sdri_per_speaker": [
+     -0.49,
+     1.68
+    ],
+    "mean_si_sdri": 0.59
+   },
+   {
+    "offset_ms": 400,
+    "si_sdri_per_speaker": [
+     -19.34,
+     -10.24
+    ],
+    "mean_si_sdri": -14.79
+   }
+  ],
+  "S03_three_speakers": [
+   {
+    "offset_ms": -400,
+    "si_sdri_per_speaker": [
+     -20.37,
+     -1.65,
+     -10.83
+    ],
+    "mean_si_sdri": -10.95
+   },
+   {
+    "offset_ms": -200,
+    "si_sdri_per_speaker": [
+     -12.84,
+     -1.23,
+     -10.06
+    ],
+    "mean_si_sdri": -8.04
+   },
+   {
+    "offset_ms": -120,
+    "si_sdri_per_speaker": [
+     -15.62,
+     -10.97,
+     -6.81
+    ],
+    "mean_si_sdri": -11.13
+   },
+   {
+    "offset_ms": -80,
+    "si_sdri_per_speaker": [
+     9.82,
+     -0.65,
+     -1.63
+    ],
+    "mean_si_sdri": 2.51
+   },
+   {
+    "offset_ms": -40,
+    "si_sdri_per_speaker": [
+     11.1,
+     4.63,
+     3.17
+    ],
+    "mean_si_sdri": 6.3
+   },
+   {
+    "offset_ms": 0,
+    "si_sdri_per_speaker": [
+     11.27,
+     4.9,
+     3.81
+    ],
+    "mean_si_sdri": 6.66
+   },
+   {
+    "offset_ms": 40,
+    "si_sdri_per_speaker": [
+     4.6,
+     4.1,
+     2.57
+    ],
+    "mean_si_sdri": 3.76
+   },
+   {
+    "offset_ms": 80,
+    "si_sdri_per_speaker": [
+     1.35,
+     -14.99,
+     -2.93
+    ],
+    "mean_si_sdri": -5.52
+   },
+   {
+    "offset_ms": 120,
+    "si_sdri_per_speaker": [
+     -12.11,
+     -26.35,
+     -11.68
+    ],
+    "mean_si_sdri": -16.71
+   },
+   {
+    "offset_ms": 200,
+    "si_sdri_per_speaker": [
+     1.45,
+     -0.66,
+     -14.31
+    ],
+    "mean_si_sdri": -4.51
+   },
+   {
+    "offset_ms": 400,
+    "si_sdri_per_speaker": [
+     -14.4,
+     -4.8,
+     -13.15
+    ],
+    "mean_si_sdri": -10.78
+   }
+  ]
+ }
+}

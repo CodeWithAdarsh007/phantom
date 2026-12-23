@@ -1,0 +1,625 @@
+{
+ "model": "TIGER-speech tiny (JusperLee/TIGER-speech, 2 sources)",
+ "device": "cpu",
+ "load_seconds": 1.86,
+ "assignment": "ORACLE (best output per reference) \u2014 favourable to the baseline",
+ "classification": "SYNTHETIC MIXTURE",
+ "scenarios": {
+  "S01_one_speaker": {
+   "title": "One speaker + fan noise",
+   "speakers": 1,
+   "seconds": 16.0,
+   "tiger_seconds": 30.72,
+   "tiger_rtf": 1.92,
+   "rows": [
+    {
+     "source": 1,
+     "grid_speaker": "s1",
+     "tiger_output": 1,
+     "output_shared_with_other_reference": false,
+     "si_sdr": 15.01,
+     "si_sdr_mixture": 9.99,
+     "si_sdri": 5.02,
+     "phantom_si_sdri": 4.6,
+     "file": null
+    }
+   ],
+   "tiger_mean_si_sdri": 5.02,
+   "phantom_mean_si_sdri": 4.6
+  },
+  "S02_two_speakers": {
+   "title": "Two speakers overlapping (M+F)",
+   "speakers": 2,
+   "seconds": 16.0,
+   "tiger_seconds": 30.94,
+   "tiger_rtf": 1.934,
+   "rows": [
+    {
+     "source": 1,
+     "grid_speaker": "s1",
+     "tiger_output": 2,
+     "output_shared_with_other_reference": false,
+     "si_sdr": 12.47,
+     "si_sdr_mixture": 0.04,
+     "si_sdri": 12.42,
+     "phantom_si_sdri": 11.8,
+     "file": "S02_two_speakers/tiger_out2.wav"
+    },
+    {
+     "source": 2,
+     "grid_speaker": "s4",
+     "tiger_output": 1,
+     "output_shared_with_other_reference": false,
+     "si_sdr": 12.46,
+     "si_sdr_mixture": 0.04,
+     "si_sdri": 12.42,
+     "phantom_si_sdri": 11.81,
+     "file": "S02_two_speakers/tiger_out1.wav"
+    }
+   ],
+   "tiger_mean_si_sdri": 12.42,
+   "phantom_mean_si_sdri": 11.8
+  },
+  "S03_three_speakers": {
+   "title": "Three speakers overlapping (M+F+F)",
+   "speakers": 3,
+   "seconds": 16.0,
+   "tiger_seconds": 31.01,
+   "tiger_rtf": 1.938,
+   "rows": [
+    {
+     "source": 1,
+     "grid_speaker": "s1",
+     "tiger_output": 2,
+     "output_shared_with_other_reference": false,
+     "si_sdr": 4.85,
+     "si_sdr_mixture": -3.1,
+     "si_sdri": 7.95,
+     "phantom_si_sdri": 11.26,
+     "file": "S03_three_speakers/tiger_out2.wav"
+    },
+    {
+     "source": 2,
+     "grid_speaker": "s4",
+     "tiger_output": 1,
+     "output_shared_with_other_reference": false,
+     "si_sdr": 0.33,
+     "si_sdr_mixture": -2.83,
+     "si_sdri": 3.16,
+     "phantom_si_sdri": 4.82,
+     "file": "S03_three_speakers/tiger_out1.wav"
+    },
+    {
+     "source": 3,
+     "grid_speaker": "s20",
+     "tiger_output": 1,
+     "output_shared_with_other_reference": true,
+     "si_sdr": -2.58,
+     "si_sdr_mixture": -3.02,
+     "si_sdri": 0.44,
+     "phantom_si_sdri": 3.84,
+     "file": "S03_three_speakers/tiger_out1.wav"
+    }
+   ],
+   "tiger_mean_si_sdri": 3.85,
+   "phantom_mean_si_sdri": 6.64
+  },
+  "S04_volume_gap": {
+   "title": "Three speakers, 14 dB level spread",
+   "speakers": 3,
+   "seconds": 16.0,
+   "tiger_seconds": 31.73,
+   "tiger_rtf": 1.983,
+   "rows": [
+    {
+     "source": 1,
+     "grid_speaker": "s1",
+     "tiger_output": 2,
+     "output_shared_with_other_reference": false,
+     "si_sdr": 3.79,
+     "si_sdr_mixture": -4.31,
+     "si_sdri": 8.1,
+     "phantom_si_sdri": 8.66,
+     "file": null
+    },
+    {
+     "source": 2,
+     "grid_speaker": "s4",
+     "tiger_output": 1,
+     "output_shared_with_other_reference": false,
+     "si_sdr": -15.08,
+     "si_sdr_mixture": -14.82,
+     "si_sdri": -0.26,
+     "phantom_si_sdri": 2.51,
+     "file": null
+    },
+    {
+     "source": 3,
+     "grid_speaker": "s20",
+     "tiger_output": 1,
+     "output_shared_with_other_reference": true,
+     "si_sdr": 7.16,
+     "si_sdr_mixture": 3.54,
+     "si_sdri": 3.62,
+     "phantom_si_sdri": 3.54,
+     "file": null
+    }
+   ],
+   "tiger_mean_si_sdri": 3.82,
+   "phantom_mean_si_sdri": 4.9
+  },
+  "S05_similar_voices": {
+   "title": "Two male voices",
+   "speakers": 2,
+   "seconds": 16.0,
+   "tiger_seconds": 31.51,
+   "tiger_rtf": 1.969,
+   "rows": [
+    {
+     "source": 1,
+     "grid_speaker": "s1",
+     "tiger_output": 2,
+     "output_shared_with_other_reference": false,
+     "si_sdr": 5.68,
+     "si_sdr_mixture": -0.14,
+     "si_sdri": 5.82,
+     "phantom_si_sdri": 1.64,
+     "file": null
+    },
+    {
+     "source": 2,
+     "grid_speaker": "s2",
+     "tiger_output": 1,
+     "output_shared_with_other_reference": false,
+     "si_sdr": 5.68,
+     "si_sdr_mixture": -0.14,
+     "si_sdri": 5.82,
+     "phantom_si_sdri": 2.55,
+     "file": null
+    }
+   ],
+   "tiger_mean_si_sdri": 5.82,
+   "phantom_mean_si_sdri": 2.09
+  },
+  "S06_three_similar": {
+   "title": "Three speakers incl. two males",
+   "speakers": 3,
+   "seconds": 16.0,
+   "tiger_seconds": 31.93,
+   "tiger_rtf": 1.996,
+   "rows": [
+    {
+     "source": 1,
+     "grid_speaker": "s1",
+     "tiger_output": 2,
+     "output_shared_with_other_reference": false,
+     "si_sdr": -1.67,
+     "si_sdr_mixture": -3.29,
+     "si_sdri": 1.62,
+     "phantom_si_sdri": 3.57,
+     "file": null
+    },
+    {
+     "source": 2,
+     "grid_speaker": "s2",
+     "tiger_output": 2,
+     "output_shared_with_other_reference": true,
+     "si_sdr": -2.19,
+     "si_sdr_mixture": -3.0,
+     "si_sdri": 0.82,
+     "phantom_si_sdri": 3.3,
+     "file": null
+    },
+    {
+     "source": 3,
+     "grid_speaker": "s20",
+     "tiger_output": 1,
+     "output_shared_with_other_reference": false,
+     "si_sdr": 2.01,
+     "si_sdr_mixture": -2.92,
+     "si_sdri": 4.93,
+     "phantom_si_sdri": 6.57,
+     "file": null
+    }
+   ],
+   "tiger_mean_si_sdri": 2.46,
+   "phantom_mean_si_sdri": 4.48
+  },
+  "S07_music": {
+   "title": "Three speakers + music bed (synthetic) at 5 dB",
+   "speakers": 3,
+   "seconds": 16.0,
+   "tiger_seconds": 32.09,
+   "tiger_rtf": 2.005,
+   "rows": [
+    {
+     "source": 1,
+     "grid_speaker": "s1",
+     "tiger_output": 2,
+     "output_shared_with_other_reference": false,
+     "si_sdr": -4.36,
+     "si_sdr_mixture": -4.82,
+     "si_sdri": 0.46,
+     "phantom_si_sdri": 2.86,
+     "file": null
+    },
+    {
+     "source": 2,
+     "grid_speaker": "s4",
+     "tiger_output": 1,
+     "output_shared_with_other_reference": false,
+     "si_sdr": -1.77,
+     "si_sdr_mixture": -4.46,
+     "si_sdri": 2.68,
+     "phantom_si_sdri": 5.95,
+     "file": null
+    },
+    {
+     "source": 3,
+     "grid_speaker": "s20",
+     "tiger_output": 1,
+     "output_shared_with_other_reference": true,
+     "si_sdr": -3.29,
+     "si_sdr_mixture": -4.69,
+     "si_sdri": 1.4,
+     "phantom_si_sdri": 5.44,
+     "file": null
+    }
+   ],
+   "tiger_mean_si_sdri": 1.51,
+   "phantom_mean_si_sdri": 4.75
+  },
+  "S08_fan_keyboard": {
+   "title": "Three speakers + fan + keyboard at 5 dB",
+   "speakers": 3,
+   "seconds": 16.0,
+   "tiger_seconds": 31.7,
+   "tiger_rtf": 1.981,
+   "rows": [
+    {
+     "source": 1,
+     "grid_speaker": "s1",
+     "tiger_output": 2,
+     "output_shared_with_other_reference": false,
+     "si_sdr": 2.24,
+     "si_sdr_mixture": -4.83,
+     "si_sdri": 7.06,
+     "phantom_si_sdri": 11.21,
+     "file": null
+    },
+    {
+     "source": 2,
+     "grid_speaker": "s4",
+     "tiger_output": 1,
+     "output_shared_with_other_reference": false,
+     "si_sdr": -2.69,
+     "si_sdr_mixture": -4.55,
+     "si_sdri": 1.86,
+     "phantom_si_sdri": 6.24,
+     "file": null
+    },
+    {
+     "source": 3,
+     "grid_speaker": "s20",
+     "tiger_output": 1,
+     "output_shared_with_other_reference": true,
+     "si_sdr": -3.77,
+     "si_sdr_mixture": -4.66,
+     "si_sdri": 0.89,
+     "phantom_si_sdri": 5.22,
+     "file": null
+    }
+   ],
+   "tiger_mean_si_sdri": 3.27,
+   "phantom_mean_si_sdri": 7.56
+  },
+  "S09_cafe": {
+   "title": "Three speakers + cafe babble at 5 dB",
+   "speakers": 3,
+   "seconds": 16.0,
+   "tiger_seconds": 32.67,
+   "tiger_rtf": 2.042,
+   "rows": [
+    {
+     "source": 1,
+     "grid_speaker": "s1",
+     "tiger_output": 2,
+     "output_shared_with_other_reference": false,
+     "si_sdr": 0.32,
+     "si_sdr_mixture": -4.85,
+     "si_sdri": 5.17,
+     "phantom_si_sdri": 11.01,
+     "file": null
+    },
+    {
+     "source": 2,
+     "grid_speaker": "s4",
+     "tiger_output": 1,
+     "output_shared_with_other_reference": false,
+     "si_sdr": -2.28,
+     "si_sdr_mixture": -4.56,
+     "si_sdri": 2.28,
+     "phantom_si_sdri": 5.46,
+     "file": null
+    },
+    {
+     "source": 3,
+     "grid_speaker": "s20",
+     "tiger_output": 1,
+     "output_shared_with_other_reference": true,
+     "si_sdr": -3.04,
+     "si_sdr_mixture": -4.61,
+     "si_sdri": 1.57,
+     "phantom_si_sdri": 4.65,
+     "file": null
+    }
+   ],
+   "tiger_mean_si_sdri": 3.01,
+   "phantom_mean_si_sdri": 7.04
+  },
+  "S10_swap": {
+   "title": "Speakers 1 and 3 swap seats at 7-9 s",
+   "speakers": 3,
+   "seconds": 16.0,
+   "tiger_seconds": 36.44,
+   "tiger_rtf": 2.278,
+   "rows": [
+    {
+     "source": 1,
+     "grid_speaker": "s1",
+     "tiger_output": 2,
+     "output_shared_with_other_reference": false,
+     "si_sdr": 4.85,
+     "si_sdr_mixture": -3.1,
+     "si_sdri": 7.95,
+     "phantom_si_sdri": 11.05,
+     "file": null
+    },
+    {
+     "source": 2,
+     "grid_speaker": "s4",
+     "tiger_output": 1,
+     "output_shared_with_other_reference": false,
+     "si_sdr": 0.33,
+     "si_sdr_mixture": -2.83,
+     "si_sdri": 3.16,
+     "phantom_si_sdri": 4.84,
+     "file": null
+    },
+    {
+     "source": 3,
+     "grid_speaker": "s20",
+     "tiger_output": 1,
+     "output_shared_with_other_reference": true,
+     "si_sdr": -2.58,
+     "si_sdr_mixture": -3.02,
+     "si_sdri": 0.44,
+     "phantom_si_sdri": 3.8,
+     "file": null
+    }
+   ],
+   "tiger_mean_si_sdri": 3.85,
+   "phantom_mean_si_sdri": 6.56
+  },
+  "S11_occlusion": {
+   "title": "Speaker 2 mouth covered 5-9 s",
+   "speakers": 3,
+   "seconds": 16.0,
+   "tiger_seconds": 35.26,
+   "tiger_rtf": 2.204,
+   "rows": [
+    {
+     "source": 1,
+     "grid_speaker": "s1",
+     "tiger_output": 2,
+     "output_shared_with_other_reference": false,
+     "si_sdr": 4.85,
+     "si_sdr_mixture": -3.1,
+     "si_sdri": 7.95,
+     "phantom_si_sdri": 11.22,
+     "file": null
+    },
+    {
+     "source": 2,
+     "grid_speaker": "s4",
+     "tiger_output": 1,
+     "output_shared_with_other_reference": false,
+     "si_sdr": 0.33,
+     "si_sdr_mixture": -2.83,
+     "si_sdri": 3.16,
+     "phantom_si_sdri": 3.37,
+     "file": null
+    },
+    {
+     "source": 3,
+     "grid_speaker": "s20",
+     "tiger_output": 1,
+     "output_shared_with_other_reference": true,
+     "si_sdr": -2.58,
+     "si_sdr_mixture": -3.02,
+     "si_sdri": 0.44,
+     "phantom_si_sdri": 3.85,
+     "file": null
+    }
+   ],
+   "tiger_mean_si_sdri": 3.85,
+   "phantom_mean_si_sdri": 6.15
+  },
+  "S12_exit_return": {
+   "title": "Speaker 3 leaves 6-11 s, returns",
+   "speakers": 3,
+   "seconds": 16.0,
+   "tiger_seconds": 35.79,
+   "tiger_rtf": 2.237,
+   "rows": [
+    {
+     "source": 1,
+     "grid_speaker": "s1",
+     "tiger_output": 2,
+     "output_shared_with_other_reference": false,
+     "si_sdr": 4.85,
+     "si_sdr_mixture": -3.1,
+     "si_sdri": 7.95,
+     "phantom_si_sdri": 11.17,
+     "file": null
+    },
+    {
+     "source": 2,
+     "grid_speaker": "s4",
+     "tiger_output": 1,
+     "output_shared_with_other_reference": false,
+     "si_sdr": 0.33,
+     "si_sdr_mixture": -2.83,
+     "si_sdri": 3.16,
+     "phantom_si_sdri": 4.84,
+     "file": null
+    },
+    {
+     "source": 3,
+     "grid_speaker": "s20",
+     "tiger_output": 1,
+     "output_shared_with_other_reference": true,
+     "si_sdr": -2.58,
+     "si_sdr_mixture": -3.02,
+     "si_sdri": 0.44,
+     "phantom_si_sdri": 0.18,
+     "file": null
+    }
+   ],
+   "tiger_mean_si_sdri": 3.85,
+   "phantom_mean_si_sdri": 5.4
+  },
+  "S13_snr_0": {
+   "title": "Three speakers + cafe babble at 0 dB",
+   "speakers": 3,
+   "seconds": 16.0,
+   "tiger_seconds": 34.56,
+   "tiger_rtf": 2.16,
+   "rows": [
+    {
+     "source": 1,
+     "grid_speaker": "s1",
+     "tiger_output": 2,
+     "output_shared_with_other_reference": false,
+     "si_sdr": -3.89,
+     "si_sdr_mixture": -7.19,
+     "si_sdri": 3.3,
+     "phantom_si_sdri": 10.77,
+     "file": null
+    },
+    {
+     "source": 2,
+     "grid_speaker": "s4",
+     "tiger_output": 1,
+     "output_shared_with_other_reference": false,
+     "si_sdr": -5.48,
+     "si_sdr_mixture": -6.88,
+     "si_sdri": 1.4,
+     "phantom_si_sdri": 5.78,
+     "file": null
+    },
+    {
+     "source": 3,
+     "grid_speaker": "s20",
+     "tiger_output": 1,
+     "output_shared_with_other_reference": true,
+     "si_sdr": -5.77,
+     "si_sdr_mixture": -6.85,
+     "si_sdri": 1.08,
+     "phantom_si_sdri": 4.84,
+     "file": null
+    }
+   ],
+   "tiger_mean_si_sdri": 1.93,
+   "phantom_mean_si_sdri": 7.13
+  },
+  "S14_snr_10": {
+   "title": "Three speakers + cafe babble at 10 dB",
+   "speakers": 3,
+   "seconds": 16.0,
+   "tiger_seconds": 32.38,
+   "tiger_rtf": 2.024,
+   "rows": [
+    {
+     "source": 1,
+     "grid_speaker": "s1",
+     "tiger_output": 2,
+     "output_shared_with_other_reference": false,
+     "si_sdr": 3.62,
+     "si_sdr_mixture": -3.75,
+     "si_sdri": 7.37,
+     "phantom_si_sdri": 11.06,
+     "file": null
+    },
+    {
+     "source": 2,
+     "grid_speaker": "s4",
+     "tiger_output": 1,
+     "output_shared_with_other_reference": false,
+     "si_sdr": -0.7,
+     "si_sdr_mixture": -3.46,
+     "si_sdri": 2.76,
+     "phantom_si_sdri": 5.05,
+     "file": null
+    },
+    {
+     "source": 3,
+     "grid_speaker": "s20",
+     "tiger_output": 1,
+     "output_shared_with_other_reference": true,
+     "si_sdr": -2.06,
+     "si_sdr_mixture": -3.57,
+     "si_sdri": 1.51,
+     "phantom_si_sdri": 4.49,
+     "file": null
+    }
+   ],
+   "tiger_mean_si_sdri": 3.88,
+   "phantom_mean_si_sdri": 6.87
+  },
+  "S15_snr_20": {
+   "title": "Three speakers + cafe babble at 20 dB",
+   "speakers": 3,
+   "seconds": 16.0,
+   "tiger_seconds": 31.3,
+   "tiger_rtf": 1.956,
+   "rows": [
+    {
+     "source": 1,
+     "grid_speaker": "s1",
+     "tiger_output": 2,
+     "output_shared_with_other_reference": false,
+     "si_sdr": 4.62,
+     "si_sdr_mixture": -3.18,
+     "si_sdri": 7.8,
+     "phantom_si_sdri": 11.18,
+     "file": null
+    },
+    {
+     "source": 2,
+     "grid_speaker": "s4",
+     "tiger_output": 1,
+     "output_shared_with_other_reference": false,
+     "si_sdr": 0.14,
+     "si_sdr_mixture": -2.9,
+     "si_sdri": 3.04,
+     "phantom_si_sdri": 4.74,
+     "file": null
+    },
+    {
+     "source": 3,
+     "grid_speaker": "s20",
+     "tiger_output": 1,
+     "output_shared_with_other_reference": true,
+     "si_sdr": -2.51,
+     "si_sdr_mixture": -3.07,
+     "si_sdri": 0.55,
+     "phantom_si_sdri": 4.25,
+     "file": null
+    }
+   ],
+   "tiger_mean_si_sdri": 3.8,
+   "phantom_mean_si_sdri": 6.72
+  }
+ }
+}

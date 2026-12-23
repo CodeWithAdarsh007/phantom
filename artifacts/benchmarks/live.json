@@ -1,0 +1,374 @@
+{
+ "ECO@2s": {
+  "scenario": "S03_three_speakers",
+  "classification": "SYNTHETIC MIXTURE",
+  "mode": "ECO",
+  "context_s": 2,
+  "device": "mps",
+  "seconds": 16.0,
+  "selected": {
+   "1": 1,
+   "2": 2,
+   "3": 3
+  },
+  "rows": [
+   {
+    "track": 1,
+    "source": 1,
+    "grid_speaker": "s1",
+    "si_sdr": 2.03,
+    "si_sdr_mixture": -2.74,
+    "si_sdri": 4.77,
+    "scored_seconds": 11.4
+   },
+   {
+    "track": 2,
+    "source": 2,
+    "error": "no output (mode budget or no crops)"
+   },
+   {
+    "track": 3,
+    "source": 3,
+    "error": "no output (mode budget or no crops)"
+   }
+  ],
+  "compute_latency_ms": {
+   "median": 189.9,
+   "p95": 201.4,
+   "note": "last pushed sample of a window -> its output leaves the engine; excludes network, jitter buffer, device"
+  },
+  "algorithmic_latency_ms": {
+   "guard": 80,
+   "hop": 500,
+   "note": "a sample is emitted 80 ms (GUARD) before the window end and windows run every 500 ms, so output trails input by 80\u2013580 ms plus compute"
+  },
+  "status": {
+   "running": true,
+   "mode": "ECO",
+   "device": "mps",
+   "targets": [
+    1,
+    2,
+    3
+   ],
+   "context_s": 2.0,
+   "budget": 1,
+   "degraded": false,
+   "windows": 32,
+   "skipped_windows": 0,
+   "video_frames": 400,
+   "video_dropped": 0,
+   "audio_gaps": 0,
+   "infer_ms_median": 170.4,
+   "infer_ms_p95": 178.6,
+   "hop_compute_ms_median": 170.6,
+   "vision_ms_median": 16.0,
+   "frame_interval_ms_median": 40.0,
+   "frame_interval_ms_std": 0.0,
+   "camera_fps": 25.0,
+   "av_lag_ms_median": 0.0,
+   "audio_seconds": 16.0,
+   "uptime_s": 16.8
+  }
+ },
+ "BALANCED@2s": {
+  "scenario": "S03_three_speakers",
+  "classification": "SYNTHETIC MIXTURE",
+  "mode": "BALANCED",
+  "context_s": 2,
+  "device": "mps",
+  "seconds": 16.0,
+  "selected": {
+   "1": 1,
+   "2": 2,
+   "3": 3
+  },
+  "rows": [
+   {
+    "track": 1,
+    "source": 1,
+    "grid_speaker": "s1",
+    "si_sdr": 2.03,
+    "si_sdr_mixture": -2.74,
+    "si_sdri": 4.77,
+    "scored_seconds": 11.4
+   },
+   {
+    "track": 2,
+    "source": 2,
+    "grid_speaker": "s4",
+    "si_sdr": 1.56,
+    "si_sdr_mixture": -3.03,
+    "si_sdri": 4.59,
+    "scored_seconds": 11.4
+   },
+   {
+    "track": 3,
+    "source": 3,
+    "error": "no output (mode budget or no crops)"
+   }
+  ],
+  "compute_latency_ms": {
+   "median": 339.3,
+   "p95": 341.2,
+   "note": "last pushed sample of a window -> its output leaves the engine; excludes network, jitter buffer, device"
+  },
+  "algorithmic_latency_ms": {
+   "guard": 80,
+   "hop": 500,
+   "note": "a sample is emitted 80 ms (GUARD) before the window end and windows run every 500 ms, so output trails input by 80\u2013580 ms plus compute"
+  },
+  "status": {
+   "running": true,
+   "mode": "BALANCED",
+   "device": "mps",
+   "targets": [
+    1,
+    2,
+    3
+   ],
+   "context_s": 2.0,
+   "budget": 2,
+   "degraded": false,
+   "windows": 32,
+   "skipped_windows": 0,
+   "video_frames": 400,
+   "video_dropped": 0,
+   "audio_gaps": 0,
+   "infer_ms_median": 152.1,
+   "infer_ms_p95": 174.4,
+   "hop_compute_ms_median": 319.2,
+   "vision_ms_median": 17.2,
+   "frame_interval_ms_median": 40.0,
+   "frame_interval_ms_std": 0.0,
+   "camera_fps": 25.0,
+   "av_lag_ms_median": 0.0,
+   "audio_seconds": 16.0,
+   "uptime_s": 16.8
+  }
+ },
+ "MAX@2s": {
+  "scenario": "S03_three_speakers",
+  "classification": "SYNTHETIC MIXTURE",
+  "mode": "MAX",
+  "context_s": 2,
+  "device": "mps",
+  "seconds": 16.0,
+  "selected": {
+   "1": 1,
+   "2": 2,
+   "3": 3
+  },
+  "rows": [
+   {
+    "track": 1,
+    "source": 1,
+    "grid_speaker": "s1",
+    "si_sdr": 2.03,
+    "si_sdr_mixture": -2.74,
+    "si_sdri": 4.77,
+    "scored_seconds": 11.4
+   },
+   {
+    "track": 2,
+    "source": 2,
+    "grid_speaker": "s4",
+    "si_sdr": 1.56,
+    "si_sdr_mixture": -3.03,
+    "si_sdri": 4.59,
+    "scored_seconds": 11.4
+   },
+   {
+    "track": 3,
+    "source": 3,
+    "error": "too little output"
+   }
+  ],
+  "compute_latency_ms": {
+   "median": 340.0,
+   "p95": 489.9,
+   "note": "last pushed sample of a window -> its output leaves the engine; excludes network, jitter buffer, device"
+  },
+  "algorithmic_latency_ms": {
+   "guard": 80,
+   "hop": 500,
+   "note": "a sample is emitted 80 ms (GUARD) before the window end and windows run every 500 ms, so output trails input by 80\u2013580 ms plus compute"
+  },
+  "status": {
+   "running": true,
+   "mode": "MAX",
+   "device": "mps",
+   "targets": [
+    1,
+    2,
+    3
+   ],
+   "context_s": 2.0,
+   "budget": 3,
+   "degraded": true,
+   "windows": 32,
+   "skipped_windows": 0,
+   "video_frames": 400,
+   "video_dropped": 0,
+   "audio_gaps": 0,
+   "infer_ms_median": 151.1,
+   "infer_ms_p95": 175.8,
+   "hop_compute_ms_median": 320.1,
+   "vision_ms_median": 16.8,
+   "frame_interval_ms_median": 40.0,
+   "frame_interval_ms_std": 0.0,
+   "camera_fps": 25.0,
+   "av_lag_ms_median": 0.0,
+   "audio_seconds": 16.0,
+   "uptime_s": 16.8
+  }
+ },
+ "ECO@4s": {
+  "scenario": "S03_three_speakers",
+  "classification": "SYNTHETIC MIXTURE",
+  "mode": "ECO",
+  "context_s": 4,
+  "device": "mps",
+  "seconds": 16.0,
+  "selected": {
+   "1": 1,
+   "2": 2,
+   "3": 3
+  },
+  "rows": [
+   {
+    "track": 1,
+    "source": 1,
+    "grid_speaker": "s1",
+    "si_sdr": 6.44,
+    "si_sdr_mixture": -2.9,
+    "si_sdri": 9.33,
+    "scored_seconds": 9.4
+   },
+   {
+    "track": 2,
+    "source": 2,
+    "error": "no output (mode budget or no crops)"
+   },
+   {
+    "track": 3,
+    "source": 3,
+    "error": "no output (mode budget or no crops)"
+   }
+  ],
+  "compute_latency_ms": {
+   "median": 319.3,
+   "p95": 430.6,
+   "note": "last pushed sample of a window -> its output leaves the engine; excludes network, jitter buffer, device"
+  },
+  "algorithmic_latency_ms": {
+   "guard": 80,
+   "hop": 500,
+   "note": "a sample is emitted 80 ms (GUARD) before the window end and windows run every 500 ms, so output trails input by 80\u2013580 ms plus compute"
+  },
+  "status": {
+   "running": true,
+   "mode": "ECO",
+   "device": "mps",
+   "targets": [
+    1,
+    2,
+    3
+   ],
+   "context_s": 4.0,
+   "budget": 1,
+   "degraded": false,
+   "windows": 32,
+   "skipped_windows": 0,
+   "video_frames": 400,
+   "video_dropped": 0,
+   "audio_gaps": 0,
+   "infer_ms_median": 309.4,
+   "infer_ms_p95": 319.5,
+   "hop_compute_ms_median": 308.3,
+   "vision_ms_median": 17.0,
+   "frame_interval_ms_median": 40.0,
+   "frame_interval_ms_std": 0.0,
+   "camera_fps": 25.0,
+   "av_lag_ms_median": 0.0,
+   "audio_seconds": 16.0,
+   "uptime_s": 16.8
+  }
+ },
+ "BALANCED@3s": {
+  "scenario": "S03_three_speakers",
+  "classification": "SYNTHETIC MIXTURE",
+  "mode": "BALANCED",
+  "context_s": 3,
+  "device": "mps",
+  "seconds": 16.0,
+  "selected": {
+   "1": 1,
+   "2": 2,
+   "3": 3
+  },
+  "rows": [
+   {
+    "track": 1,
+    "source": 1,
+    "grid_speaker": "s1",
+    "si_sdr": 3.12,
+    "si_sdr_mixture": -2.99,
+    "si_sdri": 6.11,
+    "scored_seconds": 10.4
+   },
+   {
+    "track": 2,
+    "source": 2,
+    "grid_speaker": "s4",
+    "si_sdr": 1.63,
+    "si_sdr_mixture": -2.86,
+    "si_sdri": 4.49,
+    "scored_seconds": 10.4
+   },
+   {
+    "track": 3,
+    "source": 3,
+    "error": "no output (mode budget or no crops)"
+   }
+  ],
+  "compute_latency_ms": {
+   "median": 459.9,
+   "p95": 777.7,
+   "note": "last pushed sample of a window -> its output leaves the engine; excludes network, jitter buffer, device"
+  },
+  "algorithmic_latency_ms": {
+   "guard": 80,
+   "hop": 500,
+   "note": "a sample is emitted 80 ms (GUARD) before the window end and windows run every 500 ms, so output trails input by 80\u2013580 ms plus compute"
+  },
+  "status": {
+   "running": true,
+   "mode": "BALANCED",
+   "device": "mps",
+   "targets": [
+    1,
+    2,
+    3
+   ],
+   "context_s": 3.0,
+   "budget": 2,
+   "degraded": false,
+   "windows": 32,
+   "skipped_windows": 0,
+   "video_frames": 400,
+   "video_dropped": 0,
+   "audio_gaps": 0,
+   "infer_ms_median": 220.4,
+   "infer_ms_p95": 225.9,
+   "hop_compute_ms_median": 442.4,
+   "vision_ms_median": 17.7,
+   "frame_interval_ms_median": 40.0,
+   "frame_interval_ms_std": 0.0,
+   "camera_fps": 25.0,
+   "av_lag_ms_median": 0.0,
+   "audio_seconds": 16.0,
+   "uptime_s": 16.8
+  }
+ }
+}
