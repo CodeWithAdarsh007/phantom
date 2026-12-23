@@ -354,7 +354,10 @@ class LiveEngine:
         self.stats["windows"] += 1
         hop_ms = HOP / SAMPLE_RATE * 1000
         if compute > 0.9 * hop_ms:
-            self.stats["overload_hops"] += 1
+            # A hop that took several hops' worth of time counts that many times, so a slow machine
+            # (e.g. CPU-only, seconds per hop) degrades after one or two windows instead of never
+            # reaching the threshold. Capped so that recovery stays possible.
+            self.stats["overload_hops"] = min(8, self.stats["overload_hops"] + max(1, int(compute // hop_ms)))
             if self.stats["overload_hops"] >= 4 and not self.stats["degraded"] and MODES[self.mode] > 1:
                 self.stats["degraded"] = True
                 self._emit_json({"type": "warning", "code": "overload",
