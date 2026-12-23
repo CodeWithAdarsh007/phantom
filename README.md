@@ -15,8 +15,9 @@ Everything runs on your own machine: no cloud, no accounts, no telemetry.
 
 *Tech Side Quest · EP.005* · [Instagram](https://www.instagram.com/tech_sidequest/) · [GitHub](https://github.com/Tech-Side-Quest)
 
-> **Status: experimental v0.1.0.** Tested on an Apple Silicon Mac. Windows and Linux are untested on real
-> hardware, and [help validating them](#hardware-support) is very welcome.
+> **Status: experimental v0.1.0.** Tested on an Apple Silicon Mac. On Windows and Linux the real models
+> pass automated tests on GitHub's CPU-only virtual machines, but nobody has confirmed them on a real PC or
+> an NVIDIA GPU yet: [help validating them](#hardware-support) is very welcome.
 
 ## What you can do with it
 
@@ -177,13 +178,15 @@ Every number and failure case: [Benchmarks](docs/BENCHMARKS.md) · [Test report]
 | macOS (Apple Silicon) | M-series | MPS | **Tested**: M4, 16 GB, full suite and end-to-end inference |
 | macOS (Apple Silicon) | M-series | CPU | **Tested**: benchmarks and model tests on the M4 CPU |
 | macOS (Intel) | x86_64 | — | **Unsupported**: no PyTorch 2.14 / ONNX Runtime / MediaPipe wheels |
-| Windows 11 | x86_64 CPU | CPU | **Automated tests only**: unit tests in CI on a hosted runner |
+| Windows | x86_64 CPU | CPU | **CI-verified on a hosted VM**: real models run (Falcon 500 ms per 2 s window); real PCs unconfirmed |
 | Windows 11 | NVIDIA GPU | CUDA | **Untested**: code paths exist; [help wanted](docs/HARDWARE_COMPATIBILITY.md) |
-| Linux (x86_64) | CPU | CPU | **Automated tests only**: unit tests in CI on a hosted runner |
+| Linux (x86_64) | CPU | CPU | **CI-verified on a hosted VM**: real models run (Falcon 605 ms per 2 s window); real PCs unconfirmed |
 | Linux (x86_64) | NVIDIA GPU | CUDA | **Untested**: code paths exist; help wanted |
 | Linux (aarch64) | CPU | CPU | **Untested**: wheels exist for every dependency |
 | Browsers | Chrome | — | **Tested** · Safari and Firefox untested |
 
+* **CPU-only:** offline extraction works; Live Studio is not real-time on a CPU
+  ([details](docs/HARDWARE_COMPATIBILITY.md#cpu-only-machines)).
 * **Device selection** is automatic: CUDA, then MPS, then CPU. Override it with
   `PHANTOM_DEVICE=cuda|mps|cpu`, or in Settings.
 * Each model is **warmed up on its device before use**. In auto mode, a GPU that fails falls back to the

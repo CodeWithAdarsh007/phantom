@@ -3,6 +3,9 @@
 Status levels:
 
 * **Tested**: real inference on real hardware, by a maintainer, with numbers in this repo.
+* **CI-verified (hosted runner)**: on a GitHub-hosted virtual machine, setup installs the pinned packages,
+  downloads the real weights (SHA-256 checked) and the real-model and integration tests pass on the CPU.
+  That proves the models load and run on that OS, **not** that it works on your PC, your camera or your GPU.
 * **Automated tests only**: unit tests pass in CI on GitHub-hosted runners. That proves installation and
   platform-independent logic, **not** model inference quality or speed.
 * **Experimental**: code paths exist and are expected to work, but nobody has confirmed it yet.
@@ -14,9 +17,9 @@ Status levels:
 | macOS 27 | Apple M4, 16 GB | MPS | **Tested** | full test suite; fresh install from a clean clone; end-to-end upload → extraction; [benchmarks](BENCHMARKS.md) |
 | macOS 27 | Apple M4, 16 GB | CPU | **Tested** | model tests and hardware benchmark on the CPU (`PHANTOM_DEVICE=cpu`) |
 | macOS | Intel x86_64 | — | **Unsupported** | PyTorch 2.14, ONNX Runtime 1.32 and MediaPipe 1.5 have no x86_64 macOS wheels |
-| Windows 11 | x86_64 | CPU | **Automated tests only** | CI unit tests (`windows-latest`) |
+| Windows (Server 2025 runner) | x86_64, hosted VM | CPU | **CI-verified (hosted runner)** | unit tests + [real-model workflow](https://github.com/Tech-Side-Quest/phantom/actions/workflows/models.yml): 10 model/integration tests passed; Falcon 0.79 s load, 500 ms per 2 s window. Not yet confirmed on a real Windows 11 PC |
 | Windows 11 | NVIDIA GPU | CUDA | **Experimental / untested** | — ([issue](https://github.com/Tech-Side-Quest/phantom/issues?q=label%3Awindows)) |
-| Linux x86_64 | CPU | CPU | **Automated tests only** | CI unit tests (`ubuntu-latest`) |
+| Linux x86_64 (Ubuntu 26.04 runner) | x86_64, hosted VM | CPU | **CI-verified (hosted runner)** | unit tests + [real-model workflow](https://github.com/Tech-Side-Quest/phantom/actions/workflows/models.yml): 10 model/integration tests passed; Falcon 0.99 s load, 605 ms per 2 s window |
 | Linux x86_64 | NVIDIA GPU | CUDA | **Experimental / untested** | — |
 | Linux aarch64 | CPU | CPU | **Untested** | wheels exist for every pinned package |
 | any | AMD ROCm, Intel XPU, DirectML | — | **Not supported** | not implemented; contributions welcome with evidence |
@@ -44,6 +47,13 @@ Selection rules:
 
 `torch.cuda.is_available()` returning `True` is **not** proof that PHANTOM works on CUDA. Only a
 completed `doctor.py --deep` run plus a processed video is evidence.
+
+## CPU-only machines
+
+Offline extraction (Video Lab) works on a CPU: about 0.5–0.6 s of compute per 2 s window per speaker on the
+hosted runners. **Live Studio is not real-time on a CPU**: in MAX mode with three speakers a hop took about
+3.5 s against a 0.5 s budget, so the engine drops to fewer speakers and the output lags. Use ECO with one
+speaker, or an Apple Silicon / NVIDIA GPU, for live mode.
 
 ## Reporting your hardware
 

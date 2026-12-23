@@ -17,4 +17,8 @@ First public release of PROJECT PHANTOM (Tech Side Quest EP.005).
   to the CPU on failure.
 * Security: a `Host` header check against DNS rebinding.
 * Opt-in Whisper download: `scripts/fetch_models.py --whisper`.
-* Tested on an Apple M4 (MPS and CPU). Windows and Linux: CI unit tests only. CUDA: untested.
+* Live engine: overload is weighted by how many hops a window took, so slow (CPU-only) machines degrade
+  instead of lagging without limit.
+* Linux: `libegl1` and `libgles2` are required by MediaPipe. Pillow 13.0.0 (security advisories).
+* Tested on an Apple M4 (MPS and CPU). Windows and Linux: unit tests and real-model tests pass on GitHub's
+  CPU-only hosted runners; not yet confirmed on real PCs. CUDA: untested.
