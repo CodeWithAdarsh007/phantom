@@ -109,6 +109,8 @@ class Segmenter:
     """Person probability in [0, 1] at full resolution (MediaPipe selfie multiclass, 1 - background)."""
 
     def __init__(self):
+        from backend.compat import guard_sounddevice
+        guard_sounddevice()
         import mediapipe as mp
         from mediapipe.tasks.python import BaseOptions, vision
         if not SEGMENTER_PATH.is_file():

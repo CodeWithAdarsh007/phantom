@@ -33,7 +33,7 @@ and be reached only from that computer.
 * **Supply chain**
   * Model files are pinned to exact revisions and verified by size and SHA-256 before use.
   * PyTorch checkpoints load with `weights_only=True` and strict keys.
-  * Python dependencies are pinned in `requirements.lock`, and npm dependencies in `package-lock.json`.
+  * Python dependencies are pinned in `requirements-lock.txt`, and npm dependencies in `package-lock.json`.
   * Runtime Hugging Face access is offline.
 * **Secrets:** none are needed. There are no API keys, tokens or accounts.
 * **Privacy:** recordings, mouth crops, voiceprints and transcripts stay in `data/`. See

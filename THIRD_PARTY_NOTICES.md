@@ -26,14 +26,14 @@ official source at a pinned revision, verified by SHA-256. Their licences apply 
 | `backend/third_party/falcon/` | Falcon Studio runtime and model code (JusperLee/Falcon @ `398f9221…`) | Apache-2.0 (`LICENSE` included) |
 | `backend/third_party/tiger/` | JusperLee/TIGER @ `9f18d4a…` (subset; see `PROVENANCE.md` for every change) | MIT, Copyright (c) 2026 Kai Li (`LICENSE` included) |
 
-## Python packages (installed from PyPI, pinned in `requirements.lock`)
+## Python packages (installed from PyPI, pinned in `requirements-lock.txt`)
 
 PyTorch (BSD-3-Clause), NumPy (BSD-3-Clause), SciPy (BSD-3-Clause), OpenCV (Apache-2.0), MediaPipe
 (Apache-2.0), ONNX and ONNX Runtime (Apache-2.0 / MIT), faster-whisper (MIT), CTranslate2 (MIT),
 FastAPI (MIT), Starlette (BSD-3-Clause), Uvicorn (BSD-3-Clause), soundfile (BSD-3-Clause),
 sounddevice (MIT), safetensors (Apache-2.0), einops (MIT), PyYAML (MIT), psutil (BSD-3-Clause),
 huggingface_hub (Apache-2.0), certifi and tqdm (MPL-2.0, used unmodified). Every package in
-`requirements.lock` was checked: all are under permissive licences (MIT, BSD, Apache-2.0, PSF, MPL-2.0).
+`requirements-lock.txt` was checked: all are under permissive licences (MIT, BSD, Apache-2.0, PSF, MPL-2.0).
 FFmpeg is not bundled; you install it yourself, under its own licence (LGPL/GPL depending on your build).
 
 ## Frontend packages (`frontend/package-lock.json`)

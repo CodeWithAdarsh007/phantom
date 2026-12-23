@@ -78,6 +78,8 @@ class FaceLandmarker:
     """Multi-face landmarker in VIDEO mode (monotonic timestamps required)."""
 
     def __init__(self, max_faces: int = 3, min_conf: float = 0.4):
+        from backend.compat import guard_sounddevice
+        guard_sounddevice()
         import mediapipe as mp
         from mediapipe.tasks.python import vision, BaseOptions
         if not LANDMARKER_PATH.is_file():
@@ -140,6 +142,8 @@ class TwoStageFaceLandmarker:
 
     def __init__(self, max_faces: int = 4, det_side: int = 960, score: float = 0.6):
         import cv2
+        from backend.compat import guard_sounddevice
+        guard_sounddevice()
         import mediapipe as mp
         from mediapipe.tasks.python import vision, BaseOptions
         if not YUNET_PATH.is_file():

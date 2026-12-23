@@ -133,7 +133,7 @@ def main() -> int:
             print(f"   PyTorch {TORCH_VERSION} from {TORCH_INDEX[choice]}"
                   + ("  (CUDA wheels are about 2.5–3 GB)" if choice.startswith("cuda") else ""))
             run([VENV_PY, "-m", "pip", "install", f"torch=={TORCH_VERSION}", "--index-url", TORCH_INDEX[choice]])
-    run([VENV_PY, "-m", "pip", "install", "-r", "requirements.lock"])
+    run([VENV_PY, "-m", "pip", "install", "-r", "requirements-lock.txt"])
 
     if not a.skip_models:
         say("Models (pinned URLs, SHA-256 verified)")

@@ -101,3 +101,26 @@ def test_stop_without_server_is_harmless(tmp_path):
     out = subprocess.run([sys.executable, str(ROOT / "scripts" / "stop.py")], capture_output=True, text=True,
                          cwd=ROOT, timeout=120)
     assert out.returncode == 0 and "not running" in out.stdout
+
+
+def test_mediapipe_survives_a_broken_portaudio(monkeypatch):
+    """Headless Linux: `import sounddevice` raises PortAudioError (not OSError). MediaPipe must still import."""
+    import importlib.abc
+    from backend.compat import guard_sounddevice
+
+    class Broken(importlib.abc.MetaPathFinder):
+        def find_spec(self, name, path, target=None):
+            if name == "sounddevice":
+                raise RuntimeError("Error initializing PortAudio: Unanticipated host error")
+            return None
+
+    monkeypatch.delitem(sys.modules, "sounddevice", raising=False)
+    monkeypatch.setattr(sys, "meta_path", [Broken(), *sys.meta_path])
+    guard_sounddevice()
+    assert sys.modules["sounddevice"] is None
+    with pytest.raises(ImportError):
+        import sounddevice  # noqa: F401
+    import importlib
+    audio_record = importlib.import_module("mediapipe.tasks.python.audio.core.audio_record")  # imports sounddevice
+    audio_record = importlib.reload(audio_record)  # in case an earlier test already imported it
+    assert audio_record.sd is None

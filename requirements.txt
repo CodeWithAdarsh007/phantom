@@ -1,4 +1,4 @@
-# PHANTOM direct dependencies (pinned to the tested versions). requirements.lock pins everything.
+# PHANTOM direct dependencies (pinned to the tested versions). requirements-lock.txt pins everything.
 torch==2.14.1
 numpy==2.4.6
 scipy==1.17.1

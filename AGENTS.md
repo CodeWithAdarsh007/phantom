@@ -78,7 +78,7 @@ On Windows, use `py scripts\…` and `.venv\Scripts\python`. Before running real
 1. Ask for, or run, `python scripts/doctor.py --json`. It shows the OS, Python, the torch build
    (`torch_cuda_build`), MPS/CUDA availability, the auto choice, FFmpeg, model hashes and the port.
 2. **Install failures:** usually the Python version (must be 3.11), a missing FFmpeg/Node/libGL, or
-   `uvloop` (excluded on Windows by a marker in `requirements.lock`).
+   `uvloop` (excluded on Windows by a marker in `requirements-lock.txt`).
 3. **Runtime failures:** read `runtime/server.log`. Device problems show up as the Falcon warm-up warning.
    Path problems should be fixed with `pathlib`, never with an OS-specific string.
 4. **Reproduce in a unit test** where possible. Mock `torch.cuda.is_available` etc. as in

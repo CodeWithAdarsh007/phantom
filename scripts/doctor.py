@@ -91,6 +91,12 @@ def collect(deep: bool) -> dict:
     if sys.version_info[:2] != (3, 11):
         r["problems"].append(f"Python {platform.python_version()} is untested; PHANTOM is pinned and tested on 3.11")
     pk = {}
+    sys.path.insert(0, str(ROOT))
+    try:
+        from backend.compat import guard_sounddevice
+        guard_sounddevice()
+    except Exception:  # noqa: BLE001
+        pass
     for name in PACKAGES:
         if name == "faster_whisper":  # importing it loads PyAV, whose FFmpeg dylibs clash with OpenCV's on macOS
             try:
