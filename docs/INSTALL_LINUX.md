@@ -11,7 +11,7 @@
 | Distribution | any glibc distribution with manylinux_2_28 support (Ubuntu 22.04+, Debian 12+, Fedora 38+) |
 | CPU | x86_64 (aarch64 wheels exist for every dependency but are untested) |
 | Python | 3.11 with `venv` |
-| System packages | FFmpeg; `libgl1` and `libglib2.0-0` (OpenCV); `libportaudio2` (optional: server-side audio device list) |
+| System packages | FFmpeg; `libgl1` and `libglib2.0-0` (OpenCV); `libegl1` and `libgles2` (MediaPipe); `libportaudio2` (optional: server-side audio device list) |
 | Node.js | 22 LTS or newer: only to build the dashboard |
 | Disk | about 2 GB with CPU PyTorch, or about 6–7 GB with CUDA PyTorch |
 | GPU (optional) | NVIDIA with a driver that supports CUDA 12.6 |
@@ -20,7 +20,7 @@
 
 ```bash
 sudo apt update
-sudo apt install -y git ffmpeg libgl1 libglib2.0-0 libportaudio2
+sudo apt install -y git ffmpeg libgl1 libegl1 libgles2 libglib2.0-0 libportaudio2
 # Python 3.11: Ubuntu 22.04 → sudo apt install python3.11 python3.11-venv
 #              Ubuntu 24.04+ → use uv (https://docs.astral.sh/uv/) or the deadsnakes PPA
 # Node.js 22+: https://nodejs.org or your distribution's nodejs package (check: node --version)
@@ -34,7 +34,7 @@ python3 scripts/stop.py
 python3 scripts/doctor.py --deep
 ```
 
-On Fedora, use `sudo dnf install ffmpeg mesa-libGL glib2 portaudio python3.11 nodejs`; FFmpeg comes
+On Fedora, use `sudo dnf install ffmpeg mesa-libGL mesa-libEGL mesa-libGLES glib2 portaudio python3.11 nodejs`; FFmpeg comes
 from RPM Fusion.
 
 ## Notes

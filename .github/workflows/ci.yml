@@ -36,7 +36,7 @@ jobs:
           cache-dependency-path: requirements-lock.txt
       - name: System packages (Linux)
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg libgl1 libglib2.0-0 libportaudio2
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg libgl1 libegl1 libgles2 libglib2.0-0 libportaudio2
       - name: System packages (macOS)
         if: runner.os == 'macOS'
         run: brew install ffmpeg

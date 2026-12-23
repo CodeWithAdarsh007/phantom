@@ -8,6 +8,7 @@ Server logs are in `runtime/server.log`.
 | `Python 3.11 was not found` | Install 3.11: macOS `brew install python@3.11`; Windows `winget install Python.Python.3.11`; Linux `python3.11` + `python3.11-venv`, or [uv](https://docs.astral.sh/uv/). Then rerun setup. |
 | `MISSING ffmpeg` | Install FFmpeg, then **open a new terminal** so PATH updates: `brew install ffmpeg`, `winget install Gyan.FFmpeg`, `sudo apt install ffmpeg`. |
 | `ImportError: libGL.so.1` (Linux) | `sudo apt install libgl1 libglib2.0-0` |
+| `OSError: libEGL.so.1: cannot open shared object file` (Linux) | MediaPipe face landmarks need EGL: `sudo apt install libegl1 libgles2` |
 | `PortAudio library not found` (Linux) | Only the server-side device list needs it: `sudo apt install libportaudio2`. Capture runs in the browser. |
 | `pip` cannot find `torch==2.14.1` | Your Python is not 3.11, or the platform is unsupported (Intel Mac). Check `python scripts/doctor.py`. |
 | Setup stopped halfway | Rerun it. Finished steps are skipped or repeated safely. |
