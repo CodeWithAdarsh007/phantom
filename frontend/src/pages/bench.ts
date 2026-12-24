@@ -118,7 +118,7 @@ export function benchArena(): Page {
     // ---- extra studies
     const extra = h('div', { class: 'cols-2' });
     const hw = (data as any).hardware;
-    if (hw) extra.append(h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, h('h2', null, 'Hardware (this Mac)'), h('span', { class: 'tag' }, hw.machine || '')),
+    if (hw) extra.append(h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, h('h2', null, 'Hardware (this computer)'), h('span', { class: 'tag' }, hw.machine || '')),
       h('div', { class: 'panel-body scroll-x' }, h('table', { class: 'tbl' }, h('tr', null, ...['Measurement', 'Value', 'Notes'].map((x) => h('th', null, x))),
         ...(hw.rows || []).map((r: any) => h('tr', null, h('td', null, r.name), h('td', { class: 'num' }, r.value), h('td', null, r.note || '')))))));
     const st = (data as any).sync_tolerance;

@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+* Linux first-run fixes: `doctor.py` and the setup self-test now check that `libEGL.so.1` and
+  `libGLESv2.so.2` can be loaded (MediaPipe needs them for face tracking). Previously both reported
+  success on a machine without them and the first processed video failed at the tracking stage;
+  now the problem is reported up front with the `sudo apt install libegl1 libgles2` hint.
+* Optional-model tests (WeSpeaker, TIGER) skip instead of failing on a core install without those models.
+* Dashboard copy says "this computer" instead of "this Mac", so it is correct on Linux and Windows too.
+
 ## v0.1.0: first public release (experimental)
 
 First public release of PROJECT PHANTOM (Tech Side Quest EP.005).

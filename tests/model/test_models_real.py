@@ -33,7 +33,9 @@ def test_falcon_rejects_wrong_window_length():
         FalconExtractor.shared("auto").window(np.zeros(16000, np.float32), np.zeros((50, 96, 96), np.uint8))
 
 
-@pytest.mark.skipif(not bench_present("S02_two_speakers"), reason="benchmark data not generated")
+@pytest.mark.skipif(not ((ROOT / "models/wespeaker_resnet34_lm/voxceleb_resnet34_LM.onnx").is_file()
+                         and bench_present("S02_two_speakers")),
+                    reason="optional WeSpeaker model or benchmark data missing (core install)")
 def test_wespeaker_same_vs_different_speaker():
     from backend.identity.embedder import SpeakerEmbedder, cosine
     sc, _, srcs = scen("S02_two_speakers")
@@ -57,7 +59,10 @@ def test_deepfilternet_keeps_length_and_alignment(rng):
     assert abs(lag) <= 16, lag  # within 1 ms
 
 
-@pytest.mark.skipif(not bench_present("S02_two_speakers"), reason="benchmark data not generated")
+@pytest.mark.skipif(not ((ROOT / "models/tiger_tiny/model.safetensors").is_file()
+                         and (ROOT / "models/tiger_tiny/config.json").is_file()
+                         and bench_present("S02_two_speakers")),
+                    reason="optional TIGER model or benchmark data missing (core install)")
 def test_tiger_two_sources_and_separates():
     from backend.separation.tiger import TigerSeparator
     sc, mix, srcs = scen("S02_two_speakers")

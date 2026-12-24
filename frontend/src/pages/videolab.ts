@@ -71,7 +71,7 @@ export function videoLab(params: URLSearchParams): Page {
     });
     file.addEventListener('change', () => { if (file.files?.[0]) void upload(file.files[0]); file.value = ''; });
     library.append(
-      h('div', { class: 'panel-head' }, h('h2', null, 'New recording'), h('span', { class: 'tag' }, 'stays on this Mac')),
+      h('div', { class: 'panel-head' }, h('h2', null, 'New recording'), h('span', { class: 'tag' }, 'stays on this computer')),
       h('div', { class: 'panel-body' }, drop, file,
         h('div', { class: 'upload-opts' },
           h('div', { class: 'field' }, h('label', null, 'Name'), name),
