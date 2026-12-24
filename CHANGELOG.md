@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## Unreleased (queued for v0.1.1)
+
+Thanks to [@CodeWithAdarsh007](https://github.com/CodeWithAdarsh007) for the three fixes below and the Linux CPU
+validation run behind them ([#10](https://github.com/Tech-Side-Quest/phantom/pull/10)): PHANTOM's first community
+contribution.
 
 * Linux first-run fixes: `doctor.py` and the setup self-test now check that `libEGL.so.1` and
   `libGLESv2.so.2` can be loaded (MediaPipe needs them for face tracking). Previously both reported
