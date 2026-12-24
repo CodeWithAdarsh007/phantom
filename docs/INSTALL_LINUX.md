@@ -39,6 +39,8 @@ from RPM Fusion.
 
 ## Notes
 
+* If `libegl1`/`libgles2` are missing, setup's self-test and `python3 scripts/doctor.py` now say so
+  (with the apt command) instead of passing and letting the first video fail at face tracking.
 * Setup never needs `sudo` and never installs Python packages globally: everything goes into `.venv/`.
 * `PHANTOM_DEVICE=cpu python3 scripts/start.py` forces the CPU. `PHANTOM_DEVICE=cuda` fails loudly if CUDA
   cannot run Falcon.

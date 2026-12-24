@@ -1,4 +1,5 @@
-"""Quick offline self-test: required models verified, Falcon runs one real window, ffmpeg present.
+"""Quick offline self-test: required models verified, Falcon runs one real window, ffmpeg present,
+and on Linux the EGL/GLES libraries MediaPipe needs for face tracking can be loaded.
 
 python -m backend.selftest   (exit code 0 = ready). No network access.
 """
@@ -27,6 +28,12 @@ def main() -> int:
         have = shutil.which(tool) is not None
         print(f"[{'ok' if have else 'XX'}] {tool}")
         ok &= have
+    from backend.compat import linux_gl_problems, linux_gl_status
+    for soname, state in linux_gl_status().items():  # Linux only; empty elsewhere
+        print(f"[{'ok' if state == 'ok' else 'XX'}] {soname} (MediaPipe face tracking)")
+    for problem in linux_gl_problems():
+        print(f"     {problem}")
+        ok = False
     if not ok:
         return 1
     from backend.separation.falcon import FalconExtractor

@@ -43,7 +43,7 @@ const camCell = h('div', { class: 'status-cell', title: 'Camera and microphone a
 const header = h('header', { class: 'header' },
   h('div', { class: 'brand' },
     h('div', { class: 'brand-mark' }, h('span', { class: 'ep' }, 'TECH SIDE QUEST / EP.005'), h('span', { class: 'name' }, 'PHANTOM.')),
-    h('div', { class: 'brand-tag' }, 'Control what you hear.', h('small', null, 'local multi-model voice console · nothing leaves this Mac'))),
+    h('div', { class: 'brand-tag' }, 'Control what you hear.', h('small', null, 'local multi-model voice console · nothing leaves this computer'))),
   h('div'),
   h('div', { class: 'header-status' },
     h('div', { class: 'status-cell ok' }, h('div', { class: 'k' }, 'Processing'), h('div', { class: 'v' }, 'LOCAL')),

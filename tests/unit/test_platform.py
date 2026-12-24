@@ -124,3 +124,40 @@ def test_mediapipe_survives_a_broken_portaudio(monkeypatch):
     audio_record = importlib.import_module("mediapipe.tasks.python.audio.core.audio_record")  # imports sounddevice
     audio_record = importlib.reload(audio_record)  # in case an earlier test already imported it
     assert audio_record.sd is None
+
+
+def test_linux_gl_check_flags_missing_egl_and_gles():
+    """Regression: doctor/self-test passed without libEGL, then the first video failed at tracking.
+
+    MediaPipe dlopens libEGL/libGLESv2 when the Face Landmarker is created, not at import time,
+    so the check must try loading them (mocked here, so it runs on every platform)."""
+    from backend.compat import linux_gl_problems, linux_gl_status
+
+    def missing(soname):
+        raise OSError(f"{soname}: cannot open shared object file: No such file or directory")
+
+    assert linux_gl_status("linux", loader=missing) == {"libEGL.so.1": "MISSING", "libGLESv2.so.2": "MISSING"}
+    problems = linux_gl_problems("linux", loader=missing)
+    assert len(problems) == 1
+    assert "libEGL.so.1" in problems[0] and "libGLESv2.so.2" in problems[0]
+    assert "sudo apt install libegl1 libgles2" in problems[0]
+
+    def only_egl_missing(soname):
+        if soname == "libEGL.so.1":
+            raise OSError("libEGL.so.1: cannot open shared object file")
+        return object()
+
+    assert linux_gl_status("linux", loader=only_egl_missing) == {"libEGL.so.1": "MISSING", "libGLESv2.so.2": "ok"}
+    assert "sudo apt install libegl1 " in linux_gl_problems("linux", loader=only_egl_missing)[0]
+
+
+def test_linux_gl_check_passes_when_libraries_load_and_skips_other_platforms():
+    from backend.compat import linux_gl_problems, linux_gl_status
+
+    assert linux_gl_status("linux", loader=lambda soname: object()) == {"libEGL.so.1": "ok", "libGLESv2.so.2": "ok"}
+    assert linux_gl_problems("linux", loader=lambda soname: object()) == []
+    for platform_name in ("darwin", "win32"):  # no false positives where MediaPipe needs no EGL
+        def explode(soname):
+            raise AssertionError("loader must not be called off Linux")
+        assert linux_gl_status(platform_name, loader=explode) == {}
+        assert linux_gl_problems(platform_name, loader=explode) == []

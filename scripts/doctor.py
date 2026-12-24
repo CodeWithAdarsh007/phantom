@@ -68,8 +68,8 @@ def _port(port: int) -> str:
 
 
 def collect(deep: bool) -> dict:
-    r: dict = {"phantom": {}, "system": {}, "python": {}, "torch": {}, "tools": {}, "models": {}, "frontend": {},
-               "ports": {}, "audio_video": {}, "problems": []}
+    r: dict = {"phantom": {}, "system": {}, "python": {}, "torch": {}, "tools": {}, "system_libraries": {},
+               "models": {}, "frontend": {}, "ports": {}, "audio_video": {}, "problems": []}
     r["system"] = {"os": platform.system(), "os_release": platform.release(), "machine": platform.machine(),
                    "cpu_count": os.cpu_count()}
     try:
@@ -120,6 +120,12 @@ def collect(deep: bool) -> dict:
         from backend.devices import report
         r["torch"] = report()
 
+    try:  # Linux only: MediaPipe dlopens libEGL/libGLESv2 at first face tracking, not at import time
+        from backend.compat import linux_gl_problems, linux_gl_status
+        r["system_libraries"] = linux_gl_status()
+        r["problems"] += linux_gl_problems()
+    except Exception:  # noqa: BLE001
+        r["system_libraries"] = {}
     r["tools"] = {"ffmpeg": _ver(["ffmpeg", "-version"]), "ffprobe": _ver(["ffprobe", "-version"]),
                   "node": _ver(["node", "--version"]), "npm": _ver(["npm", "--version"])}
     if not r["tools"]["ffmpeg"] or not r["tools"]["ffprobe"]:
@@ -193,7 +199,8 @@ def main() -> int:
         print(_scrub(json.dumps(r, indent=1)))
         return 1 if r["problems"] else 0
     lines = ["PHANTOM doctor", "=============="]
-    for sec in ("phantom", "system", "python", "torch", "tools", "models", "frontend", "ports", "audio_video",
+    for sec in ("phantom", "system", "python", "torch", "tools", "system_libraries", "models", "frontend", "ports",
+                "audio_video",
                 "falcon_smoke"):
         if sec not in r or not r[sec]:
             continue
