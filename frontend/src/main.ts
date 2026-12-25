@@ -21,10 +21,12 @@ import { benchArena } from './pages/bench';
 import { transcriptsPage } from './pages/transcripts';
 import { settingsPage } from './pages/settings';
 import { productionMode } from './pages/production';
+import { fusionStudio } from './pages/fusion';
 
 const ROUTES: { path: string; label: string; make: (p: URLSearchParams) => Page }[] = [
   { path: 'lab', label: 'Video Lab', make: videoLab },
   { path: 'live', label: 'Live Studio', make: liveStudio },
+  { path: 'fusion', label: 'Fusion Studio', make: fusionStudio },
   { path: 'signal', label: 'Signal Lab', make: signalLab },
   { path: 'models', label: 'Model Stack', make: modelStack },
   { path: 'bench', label: 'Benchmark Arena', make: benchArena },

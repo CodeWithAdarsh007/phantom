@@ -2,7 +2,7 @@
 """Download PHANTOM's model files from their pinned URLs and verify each SHA-256.
 
   python scripts/fetch_models.py            # core models only (~51 MB): Falcon, face landmarker, YuNet
-  python scripts/fetch_models.py --all      # + optional WeSpeaker, DeepFilterNet3 (macOS arm64), TIGER (~55 MB)
+  python scripts/fetch_models.py --all      # + optional WeSpeaker, DeepFilterNet3 (macOS arm64), TIGER, hand landmarker (~63 MB)
   python scripts/fetch_models.py --verify   # check what is on disk, download nothing
   python scripts/fetch_models.py --whisper  # optional transcripts: Whisper small (~480 MB, Hugging Face cache)
 

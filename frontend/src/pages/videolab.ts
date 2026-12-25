@@ -284,7 +284,7 @@ export function videoLab(params: URLSearchParams): Page {
           h('div', { class: 'ch-foot mono' },
             h('span', { class: 'ch-meter' }, meter),
             h('span', null, `face visible ${fmt.pct(vf)}`),
-            identity?.available ? h('span', { title: 'WeSpeaker verification of 3 s segments against this channel\'s voiceprint' },
+            identity?.available ? h('span', { title: 'WeSpeaker consistency of 3 s segments with this channel\'s own session voiceprint (uncalibrated, not identity verification)' },
               `voice ✓${idCounts.VERIFIED || 0} ?${idCounts.UNCERTAIN || 0} ✗${idCounts.MISMATCH || 0}`) : null,
           )));
       strips[key] = { root, wave, fader, pct, mute, solo, meter, state: stateEl };

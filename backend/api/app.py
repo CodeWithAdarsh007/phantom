@@ -1,6 +1,8 @@
 """PHANTOM local API (FastAPI). Binds to 127.0.0.1; rejects cross-origin requests and WebSockets."""
 from __future__ import annotations
 
+import asyncio
+
 import csv
 import io
 import json
@@ -69,6 +71,7 @@ def create_app(jobs: JobManager | None = None) -> FastAPI:
                   telemetry={"tracing": False, "metrics": False, "logs": False, "operation_spans": False,
                              "auto_configure": False})
     app.state.jobs = jobs
+    app.state.live_holder = live_holder  # the shared live engine / Fusion session (read by tests)
 
     @app.middleware("http")
     async def local_only(request: Request, call_next):
@@ -612,11 +615,42 @@ def create_app(jobs: JobManager | None = None) -> FastAPI:
             await ws.close(code=1008)
             return
         from backend.streaming.live import LiveEngine, serve_live
+        fusion_lock = live_holder.get("fusion_lock")
+        if fusion_lock is not None and fusion_lock.locked():
+            # Fusion Studio owns the shared engine: a second client would restart it under Fusion and, on
+            # disconnect, stop it (Fusion already refuses to start while Live Studio is running)
+            await ws.close(code=1013, reason="Fusion Studio is using the live engine")
+            return
         eng = live_holder.get("engine")
         if eng is None:
             eng = LiveEngine()
             live_holder["engine"] = eng
         await serve_live(ws, eng)
+
+    @app.websocket("/ws/fusion")
+    async def fusion_ws(ws: WebSocket):
+        """EP.006 Fusion Studio: the live engine plus attention control, ECHO routing and gestures."""
+        if not local_host(ws.headers.get("host")) or not same_origin(ws.headers.get("origin"), ws.headers.get("host")):
+            await ws.close(code=1008)
+            return
+        from backend.fusion.session import FusionSession
+        from backend.streaming.live import LiveEngine, serve_live
+        eng = live_holder.get("engine")
+        if eng is None:
+            eng = LiveEngine()
+            live_holder["engine"] = eng
+        lock = live_holder.setdefault("fusion_lock", asyncio.Lock())
+        # one Fusion client at a time, and never while a previous connection is still shutting the engine down
+        # (its cleanup would otherwise stop the engine the new client has just started)
+        if eng.running or lock.locked():
+            await ws.close(code=1013, reason="the live engine is in use or still stopping")
+            return
+        async with lock:
+            fusion = live_holder.get("fusion")
+            if fusion is None or fusion.eng is not eng:
+                fusion = FusionSession(eng)
+                live_holder["fusion"] = fusion
+            await serve_live(ws, eng, ext=fusion)
 
     # ------------------------------------------------------------------ frontend
     if config.FRONTEND_DIST.is_dir():

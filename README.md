@@ -13,9 +13,10 @@ It combines computer vision (face detection, landmarks and tracking), visual spe
 fed to the Falcon audio-visual model) and audio processing (chunked extraction, voiceprints, mixing).
 Everything runs on your own machine: no cloud, no accounts, no telemetry.
 
-*Tech Side Quest · EP.005* · [Instagram](https://www.instagram.com/tech_sidequest/) · [GitHub](https://github.com/Tech-Side-Quest)
+*Tech Side Quest · EP.005, EP.006* · [Instagram](https://www.instagram.com/tech_sidequest/) · [GitHub](https://github.com/Tech-Side-Quest)
 
-> **Status: experimental v0.1.0.** Tested on an Apple Silicon Mac. On Windows and Linux the real models
+> **Status: experimental.** Latest release v0.1.0; `main` also carries the unreleased EP.006 Fusion Studio
+> ([what's new](#new-in-ep006-programmable-attention)). Tested on an Apple Silicon Mac. On Windows and Linux the real models
 > pass automated tests on GitHub's CPU-only virtual machines, but nobody has confirmed them on a real PC or
 > an NVIDIA GPU yet: [help validating them](#hardware-support) is very welcome.
 
@@ -44,7 +45,7 @@ python3 scripts/start.py --open   # → http://127.0.0.1:8790
 
 * `scripts/setup.py` is safe to rerun. It creates `.venv`, installs the pinned packages, downloads the
   core models with SHA-256 checks (51.1 MB), builds the dashboard and runs an offline self-test.
-  Add `--all` for the optional models (about 55 MB more).
+  Add `--all` for the optional models (about 63 MB more).
 * On Linux and Windows, setup installs the CPU build of PyTorch. Use `--torch cuda` for an NVIDIA GPU;
   that build is experimental and untested.
 * Stop the server with `python3 scripts/stop.py`. It stops only PHANTOM's own server.
@@ -58,6 +59,59 @@ python3 scripts/fetch_benchmark_sources.py
 .venv/bin/python -m backend.benchmarks.generator S02_two_speakers   # Windows: .venv\Scripts\python
 # then upload data/benchmarks/S02_two_speakers/mixture.mp4 in Video Lab
 ```
+
+## New in EP.006: programmable attention
+
+EP.006 connects PHANTOM to **[PROJECT ECHO](https://github.com/Tech-Side-Quest/project-echo)**, a local desk agent
+that watches objects and takes voice commands. In a new dashboard page, **Fusion Studio**, you choose one visible
+person, with a click or a hand gesture. PHANTOM extracts only that person's voice and sends only their finished
+sentences to ECHO. When two people give ECHO opposite commands at the same time, the selected person's command is
+the one ECHO acts on.
+
+```mermaid
+flowchart LR
+    CAM[Webcam + microphone] --> PH[PHANTOM<br/>Falcon extracts the selected face's voice]
+    SEL[Click · keys · point · open palm] --> ATT[Attention controller<br/>one selection, versioned by an epoch]
+    ATT --> PH
+    PH -- "selected person's utterance + epoch" --> EC[ECHO<br/>checks epoch · Whisper small · parser · tools]
+    EC -- "state, replies" --> UI[Fusion Studio dashboard]
+    PH -- "extracted voice" --> UI
+```
+
+* **One selection, versioned.** Every change of selection increments an *epoch*. Speech that started under an old
+  selection is discarded, and ECHO re-checks the epoch after transcription, before it chooses any tool.
+* **Fail-closed.** If the selected face disappears, routing pauses; it never jumps to someone else. Two hands
+  choosing different people select nobody.
+* **Gestures.** Point at a face for 0.7 s, or raise an open palm beside your own face for 1 s (MediaPipe Hand
+  Landmarker on the CPU). The hand features come from the EP.005 project KINETIC; KINETIC itself is not needed.
+* **Speech recognition for commands:** Whisper small on the CPU by default; Whisper large-v3-turbo on the GPU as an
+  opt-in for Hindi.
+* **Live Studio is unchanged.** Fusion is an extra page; the two share the engine and never run at once.
+
+**Selection is routing, not authentication.** It decides whose speech ECHO considers, not who someone is.
+
+| Measured on synthetic input (Apple M4) | Result |
+|---|---|
+| Two-speaker extraction (S02), selected face, SI-SDRi per speaker | STABLE +11.2 / +12.5 dB · FAST +10.7 / +13.4 · QUALITY +12.4 / +14.1 |
+| Similar voices, STABLE | +3.5 / +4.7 dB (weak) |
+| Browser playback latency, STABLE / FAST (excludes mic input) | 910–942 ms / 652–708 ms |
+| Command routing through real ECHO, 18 cases (TTS voices) | Whisper small 17/18 · turbo 18/18 · Whistle 15/18 |
+| Hand tracking | 6.4–7.1 ms per frame, CPU |
+
+**About the EP.006 video.** It was recorded live with two real people, a laptop webcam and its microphone. It
+shows gesture selection, the epoch safeguard refusing a stale utterance, failed and garbled transcripts, the
+engine falling back under load, and one command executed for the selected person. It is a demonstration, not a
+scored test: **no real-world accuracy is claimed**. Details: [what the recording shows](docs/EP006_DEMONSTRATION.md).
+The recordings are not published.
+
+**Try it:** Fusion Studio needs ECHO, which needs an **Apple Silicon Mac**. Follow the
+[integration guide](docs/EP006_INTEGRATION_GUIDE.md): install both, run `./start.sh` in ECHO and
+`python3 scripts/start.py` here, then open http://127.0.0.1:8790/#/fusion in Chrome with headphones on.
+
+EP.006 docs: [Architecture](docs/EP006_ARCHITECTURE.md) · [Benchmarks](docs/EP006_BENCHMARKS.md) ·
+[Integration guide](docs/EP006_INTEGRATION_GUIDE.md) · [Model manifest](docs/EP006_MODEL_MANIFEST.md) ·
+[Known limitations](docs/EP006_KNOWN_LIMITATIONS.md) · [Speech-recognition study](docs/EP006_ASR_RELIABILITY.md) ·
+[Demonstration](docs/EP006_DEMONSTRATION.md)
 
 ## How it works
 
@@ -110,6 +164,7 @@ More detail: [Architecture](docs/ARCHITECTURE.md) · [Technical notes](docs/TECH
 |---|---|
 | **Video Lab** | Upload a video (MP4, MOV, MKV, WebM) and process it. You get one channel per face, each with a fader, mute (M), solo (S), reset and WAV download. Click a face in the video to solo it. ORIGINAL switches to the untouched mixture. EXPORT renders your mix as WAV or MP4; its A/V sync is tested to 0.0 ms. |
 | **Live Studio** | Webcam and mic in the browser: click faces to extract their voices into your headphones. **Experimental**, about 1.1–1.3 s behind real time (BUFFERED), with no echo cancellation. Use headphones. |
+| **Fusion Studio** (EP.006) | Select one person by click or gesture; their extracted speech drives [ECHO](https://github.com/Tech-Side-Quest/project-echo). Shows the selection and epoch, each utterance's transcript, routing decision, tool and timing. Needs ECHO running (Apple Silicon Mac). [Guide](docs/EP006_INTEGRATION_GUIDE.md) |
 | **Signal Lab** | Spectrograms, the exact mouth crops Falcon received, the identity timeline and cross-track leakage. |
 | **Model Stack** | Every model with its measured size, SHA-256, parameter count, licence, device and load state. |
 | **Benchmark Arena** | 15 synthetic scenarios with exact references: SI-SDR(i), leakage, a TIGER audio-only baseline, sync tolerance, ablation and hardware. Includes A/B listening, plus [controlled experiments](docs/EXPERIMENTS.md) built from separately recorded takes. |
@@ -208,6 +263,9 @@ Every number and failure case: [Benchmarks](docs/BENCHMARKS.md) · [Test report]
   echo cancellation.
 * **Not a hearing aid.** PHANTOM is not a medical or certified hearing-assistance device.
 * **Smart glasses are a concept,** not a feature.
+* **Fusion Studio (EP.006)** is measured on synthetic input only; selection is not identity verification; the
+  unselected voice can still leak into a command; Hindi is weak with the default recogniser
+  ([EP.006 limitations](docs/EP006_KNOWN_LIMITATIONS.md)).
 
 More: [Known limitations](docs/KNOWN_LIMITATIONS.md).
 
@@ -245,6 +303,12 @@ are the work of their authors; PHANTOM does not claim them:
 * **WeSpeaker**: Wang et al. **DeepFilterNet**: Schröter et al.
 * **Whisper**: OpenAI, CTranslate2 conversion by Systran.
 * **GRID corpus**: Cooke, Barker, Cunningham and Shao. **ESC-50**: Piczak. Both are used for the benchmarks.
+* **EP.006:** MediaPipe Hand Landmarker (Google). Fusion Studio's commands are handled by
+  [PROJECT ECHO](https://github.com/Tech-Side-Quest/project-echo), which runs Whisper small (OpenAI, Systran
+  conversion), Whistle, Needle and Mirage (Cactus), and optionally Whisper large-v3-turbo (OpenAI, MLX community
+  conversion). Model licences: [MODEL_LICENSES.md](MODEL_LICENSES.md).
+* **Community:** thanks to [@CodeWithAdarsh007](https://github.com/CodeWithAdarsh007) for PHANTOM's first community
+  contribution and Linux validation ([#10](https://github.com/Tech-Side-Quest/phantom/pull/10)).
 
 Licences and notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 

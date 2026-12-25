@@ -13,6 +13,7 @@ refuses any file whose hash differs. The Model Stack page shows the same data pl
 | **WeSpeaker ResNet34-LM** | Session voiceprints, per-segment identity verification | optional | 26.5 MB | 6,630,336 | CPU (ONNX Runtime) | CC BY 4.0 |
 | **DeepFilterNet3** (`deep-filter` 0.5.6) | Optional residual-noise suppression (A/B) | optional | 27.9 MB (whole executable incl. embedded model) | not exposed | CPU | MIT / Apache-2.0 |
 | **TIGER-speech tiny** | Audio-only 2-speaker baseline (Benchmark Arena) | optional | 0.49 MB | 102,116 | CPU only (fails on MPS) | Apache-2.0 |
+| **MediaPipe Hand Landmarker** float16 v1 | Fusion Studio gesture selection: pointing and open-palm (EP.006) | optional (`--all`) | 7.8 MB | not exposed by the `.task` bundle | CPU (XNNPACK) | Apache-2.0 |
 | Whisper small (faster-whisper, int8) | Optional transcription (the voice-command parser is text-only, not wired to audio yet) | optional | reused from local cache | ~244 M | CPU | MIT |
 | MediaPipe Selfie Multiclass 256×256 float32 v1 | **Experiments only:** person masks for the controlled-composite generator (`backend/experiments`). Never loaded by inference; fetched with `fetch_models.py --experiments` | no | 16.4 MB | not exposed | CPU (XNNPACK) | Apache-2.0 |
 
@@ -37,7 +38,9 @@ Chunk sizes from 8+1 s to 16+4 s all scored 16.57–16.98 dB against the same re
 
 ## Why not other models
 
-* **Falcon variants other than `small`**: only the paper checkpoint is published.
+* **Falcon-Big** (JusperLee/Falcon-Big, Apache-2.0, 12.3 M parameters): evaluated in EP.006 and not adopted. It gave
+  no measurable speech-recognition gain on extracted audio and skipped windows at a 4 s context
+  ([EP006_ASR_RELIABILITY.md](EP006_ASR_RELIABILITY.md)). Its config is vendored for that evaluation only.
 * **Speaker extraction without a face (PHANTOM LOCK)**: needs an audio-only target-speaker extraction
   model conditioned on an enrolment voiceprint (e.g. WeSep). Not included, because its licence is unclear; see
   `KNOWN_LIMITATIONS.md` and `artifacts/benchmarks/lock.json`.

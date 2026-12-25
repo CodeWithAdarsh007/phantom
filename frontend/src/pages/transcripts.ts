@@ -81,7 +81,7 @@ export function transcriptsPage(params: URLSearchParams): Page {
           h('span', { class: 'tx' }, text),
           h('span', { style: 'display:flex;gap:4px' },
             seg.uncertain ? h('span', { class: 'badge', title: `mean word probability ${seg.word_prob_mean ?? '—'} (uncalibrated)${seg.low_confidence_words?.length ? ' · unsure: ' + seg.low_confidence_words.join(', ') : ''}` }, 'low confidence') : null,
-            seg.identity && seg.identity !== 'VERIFIED' ? h('span', { class: `badge state-${seg.identity}`, title: 'voice verification of the overlapping 3 s segment' }, seg.identity === 'MISMATCH' ? 'maybe another voice' : seg.identity.toLowerCase()) : null));
+            seg.identity && seg.identity !== 'VERIFIED' ? h('span', { class: `badge state-${seg.identity}`, title: 'voice consistency of the overlapping 3 s segment with this channel\'s session voiceprint (uncalibrated, not identity verification)' }, seg.identity === 'MISMATCH' ? 'maybe another voice' : seg.identity.toLowerCase()) : null));
       }) : [h('div', { class: 'empty small' }, q ? 'No match.' : 'Whisper returned no speech for this track.')])));
     body.append(panel, h('div', { class: 'btn-row' },
       h('button', { class: 'btn small', onclick: () => exportTxt(lines, false) }, '↓ TXT'), h('button', { class: 'btn small', onclick: () => exportTxt(lines, true) }, '↓ SRT')),

@@ -87,14 +87,15 @@ export function signalLab(params: URLSearchParams): Page {
     requestAnimationFrame(() => drawWindows(winC, ex.windows, s.duration * 16000));
 
     // ---- identity
-    const idPanel = h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, h('h2', null, 'Identity verification (WeSpeaker)'), h('span', { class: 'tag' }, idn?.available ? `${idn.segment_seconds}s segments` : 'not available')));
+    const idPanel = h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, h('h2', null, 'Voice consistency (WeSpeaker)'), h('span', { class: 'tag' }, idn?.available ? `${idn.segment_seconds}s segments` : 'not available')));
     const ib = h('div', { class: 'panel-body grid' });
     idPanel.append(ib);
     if (idn?.available && idn.timeline) {
       ib.append(h('div', { class: 'idline' }, ...idn.timeline.map((row, i) => h('div', { class: 'idrow' },
         h('span', { style: `border-left:8px solid ${speakerColor(i + 1)};padding-left:6px` }, speakers[i]?.name || `Speaker ${i + 1}`),
         h('div', { class: 'idcells' }, ...row.map((r) => h('span', { class: `state-${r.state}`, title: `${r.t0}s ${r.state}${r.self != null ? ` self ${r.self} margin ${r.margin} best #${r.best}` : ''}` })))))),
-      h('div', { class: 'legend' }, ...['VERIFIED', 'UNCERTAIN', 'MISMATCH', 'SILENT'].map((k) => h('span', null, h('i', { class: `state-${k}` }), k))));
+      h('div', { class: 'legend' }, ...['VERIFIED', 'UNCERTAIN', 'MISMATCH', 'SILENT'].map((k) => h('span', null, h('i', { class: `state-${k}` }), k === 'VERIFIED' ? 'CONSISTENT' : k)),
+        h('span', { class: 'mono', style: 'font-size:12px' }, 'consistent = similar to this channel\'s own session voiceprint (uncalibrated); not identity verification')));
       const sim = idn.voiceprint_similarity || [];
       ib.append(h('div', { class: 'cols-2' },
         h('div', null, h('div', { class: 'mono', style: 'font-weight:700' }, 'Voiceprint cosine similarity'),

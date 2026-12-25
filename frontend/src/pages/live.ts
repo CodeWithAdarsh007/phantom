@@ -154,7 +154,10 @@ export function liveStudio(): Page {
     ws.binaryType = 'arraybuffer';
     ws.onopen = () => ws!.send(JSON.stringify({ type: 'start', mode, device: prefs.device(), context }));
     ws.onmessage = (ev) => onMessage(ev.data);
-    ws.onclose = () => { if (running) { warn('Connection to the PHANTOM server closed. Live processing stopped.', 'err'); stop(); } };
+    ws.onclose = (ev) => {
+      if (ev.code === 1013) warn('Fusion Studio is using the live engine in another tab. Stop it there, then press START again.', 'err');
+      if (running) { if (ev.code !== 1013) warn('Connection to the PHANTOM server closed. Live processing stopped.', 'err'); stop(); }
+    };
     worklet.port.onmessage = (ev) => {
       const d = ev.data;
       if (d.type === 'start') { captureStartCtx = d.startFrame / d.sampleRate; captureStarted = true; }
