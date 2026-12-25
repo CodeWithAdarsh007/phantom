@@ -15,6 +15,7 @@ z nine now").
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -31,6 +32,8 @@ from backend.media.io import read_wav
 
 OUT = BENCH_DIR.parent / "ep006"
 ECHO_URL = "http://127.0.0.1:8766"
+# speech recogniser for the routing suite: empty = ECHO's own default (Whistle); Fusion Studio's default is whisper-small
+ROUTING_ASR = os.environ.get("EP006_ASR", "")
 GRID_DIR = BENCH_DIR.parent / "benchmark_sources" / "grid"
 
 # ------------------------------------------------------------------ GRID ground truth and WER
@@ -175,7 +178,7 @@ def bench_routing() -> dict:
         x = tts(text, voice)
         before = _rules(echo)
         t0 = time.time()
-        r = echo.utterance(sess, ep, track, x, case)
+        r = echo.utterance(sess, ep, track, x, case, **({"asr": ROUTING_ASR} if ROUTING_ASR else {}))
         ms = round((time.time() - t0) * 1000)
         after = _rules(echo)
         row = {"case": case, "spoken": text, "voice": f"{voice} (macOS TTS, synthetic)", "epoch_sent": ep, "current_epoch": epoch[0],
@@ -187,6 +190,8 @@ def bench_routing() -> dict:
         print(json.dumps({k: row[k] for k in ("case", "routed", "transcript", "tool", "executed_ok", "rules_after", "round_trip_ms", "pass")}), flush=True)
         return row
 
+    if ROUTING_ASR:
+        echo.select_asr(ROUTING_ASR)  # preload, so the first case does not pay the model load time
     no_action = lambda r: r["rules_after"] == r["rules_before"] and not (r["tool"] and r["executed_ok"] and r["tool"] not in ("list_watch_rules", "system_status"))
     for t in _rules(echo):  # clean start
         echo.utterance(sess, attend(1), 1, tts(f"Echo, stop watching {t}.", A), "reset")
@@ -218,6 +223,7 @@ def bench_routing() -> dict:
         say("9 ECHO's own reply heard back", last["reply"], "Samantha", e4, 1, no_action)
     lat = [c["round_trip_ms"] for c in cases if c["routed"]]
     return {"classification": "SYNTHETIC: macOS TTS voices; attention/epochs announced directly (no camera)",
+            "asr": ROUTING_ASR or "ECHO default (whistle)",
             "echo": ECHO_URL, "cases": cases, "passed": sum(bool(c["pass"]) for c in cases), "total": len(cases),
             "routed_round_trip_ms_median": int(np.median(lat)) if lat else None}
 
@@ -301,6 +307,6 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     fn = {"asr": bench_asr, "routing": bench_routing, "attack": bench_attack_all}[what]
     res = fn()
-    p = OUT / f"fusion_{what}.json"
+    p = OUT / f"fusion_{what}{'_' + ROUTING_ASR if what == 'routing' and ROUTING_ASR else ''}.json"
     p.write_text(json.dumps(res, indent=1, default=lambda o: None))
     print("wrote", p)
