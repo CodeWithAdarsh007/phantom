@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+* The live-engine model test scales its throughput expectations (windows completed, distinct speakers
+  served) with the engine's measured window time instead of assuming hosted-runner CPU speed, so it
+  passes on a slow CPU where the engine degrades as documented; the invariants (no audio gaps, clean
+  restart, degrade-or-keep-up) stay strict (#15).
+
 ## v0.2.0: Programmable Attention (2026-12-26, experimental)
 
 *Small models. Massive possibilities.*
