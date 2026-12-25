@@ -26,15 +26,15 @@ on 2026-12-25. This is a summary, not legal advice; read the publisher's terms b
 
 Fusion Studio sends audio to ECHO, which runs its own models. They are installed by ECHO's `setup.sh`, never by
 PHANTOM. ECHO documents them in its own
-[MODEL_LICENSES.md](https://github.com/Tech-Side-Quest/project-echo/blob/main/MODEL_LICENSES.md):
+[MODEL_LICENSES.md](https://github.com/Tech-Side-Quest/project-echo/blob/v0.2.0/MODEL_LICENSES.md):
 
 | Model | Licence declared |
 |---|---|
 | Whisper small (faster-whisper int8, Systran) | MIT |
 | Whistle, Needle 3 (Cactus) and the Cactus engine | Apache-2.0 |
-| Mirage (Cactus) | none stated at ECHO's pinned revision; Apache-2.0 on the current card |
+| Mirage (Cactus) | Apache-2.0 (the current card; the file is byte-identical to ECHO's pinned revision, whose card stated none) |
 | Whisper large-v3-turbo, MLX conversion (optional) | none stated on the conversion's card; OpenAI's original weights are MIT |
-| Hima TTS Nano Hindi (ECHO's default voice) | "other", with no terms stated |
+| Hima TTS Nano Hindi (optional ECHO voice, opt-in since ECHO v0.2.0) | "other", with no terms stated |
 | Kokoro-82M (optional voice) | Apache-2.0 |
 
 ## Evaluated and not downloaded

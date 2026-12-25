@@ -115,18 +115,36 @@ involved. Cases:
 8. Hinglish: "Echo, wallet pe nazar rakho" (Indian-English TTS voice).
 9. ECHO's own reply played back → ignored.
 
+**2026-12-26, ECHO v0.2.0** (each recogniser on a freshly started harness; round trips were measured while another
+benchmark was running on the same Mac, so they are higher than on 25 Dec):
+
+| ECHO recogniser | Passed | Failures | Routed round trip in ECHO (median) |
+|---|---|---|---|
+| **Whisper small** (Fusion default) | 14 / 18 | 1 and 6.4: the transcript lost "Echo" ("keep protecting spongebob"), so the hands-free wake rule ignored it; 2 as a consequence of 1; 8 Hinglish (not parsed). **Nothing executed wrongly** | 1763 ms (contended) |
+| Whisper turbo (opt-in) | **18 / 18** | — | 1284 ms (contended) |
+| Whistle | 15 / 18 | 1: Whistle and Whisper small disagreed ("keep" / "key protecting"), so ECHO asked again; 2 as a consequence; 8 Hinglish. **Case 4 no longer creates the rule** | 1800 ms (contended) |
+
+The Whisper small result is not caused by ECHO v0.2.0: ECHO's pre-release code (`4dbe820`) failed the same four
+cases with the same transcripts on the same day. The text-to-speech audio for those two Samantha clips evidently
+differs from 25 Dec; the cause is not known.
+
+**2026-12-25, ECHO `4dbe820`** (before v0.2.0):
+
 | ECHO recogniser | Passed | Failures | Routed round trip in ECHO (median) |
 |---|---|---|---|
 | **Whisper small** (Fusion default) | **17 / 18** | 8 Hinglish ("echo, wallet pe nuzer rako": not parsed, nothing executed) | 936 ms |
 | Whisper turbo (opt-in) | **18 / 18** | — | 943 ms (warm) |
-| Whistle (ECHO's push-to-talk default), 3 runs | 15 / 18 each | 4 "stop monitoring" heard as "start monitoring" → rule created (**opposite action**); 5 fails as a consequence; 8 Hinglish | 43 ms (≈1.05–1.17 s when the fallback runs) |
+| Whistle, 3 runs | 15 / 18 each | 4 "stop monitoring" heard as "start monitoring" → rule created (**opposite action**); 5 fails as a consequence; 8 Hinglish | 43 ms (≈1.05–1.17 s when the fallback runs) |
 
-**The Whistle stop → start failure.** With ECHO's code from before the EP.006 parser fix, the same suite passes
-17/18 with Whistle (re-run on 2026-12-25). The difference is that fix: ECHO's parser now understands "monitoring", so it accepts Whistle's mistaken "start
-monitoring Spongebob" directly. Before the fix, the parser rejected that text, and ECHO's fallback recogniser
-re-transcribed it correctly. Whisper small and turbo hear the sentence correctly. This is a speech-recognition
-error on the Whistle path, which Fusion does not use by default. It is tracked in [ECHO #2](https://github.com/Tech-Side-Quest/project-echo/issues/2) and in
-[EP006_KNOWN_LIMITATIONS.md](EP006_KNOWN_LIMITATIONS.md).
+**The Whistle stop → start failure** ([ECHO #2](https://github.com/Tech-Side-Quest/project-echo/issues/2)). Whistle
+heard "stop monitoring SpongeBob" as "start monitoring Spongebob", and ECHO's parser, which since EP.006 understands
+"monitoring", created the rule. ECHO v0.2.0 re-checks every rule change Whistle hears with Whisper small and asks
+again when they disagree, requires clear start evidence before it creates a rule, and makes Whisper small its own
+push-to-talk default. On ECHO's synthetic start/stop benchmark, opposite actions fell from 61 of 558 commands to
+1. On a validation set written afterwards they fell from 35 of 144 to 15, and to 5 after a safeguard that was
+added once that set had been seen (ECHO's [docs/SPEECH.md](https://github.com/Tech-Side-Quest/project-echo/blob/v0.2.0/docs/SPEECH.md)).
+A confident mishearing shared by the recogniser in use, or a leaked command that replaces the selected person's
+words, can still be acted on; see [EP006_KNOWN_LIMITATIONS.md](EP006_KNOWN_LIMITATIONS.md).
 
 **A failure that was fixed: acting on speech that was not a command.** In an early run, ECHO's Hinglish fallback
 hallucinated "mera wallet kidhar hai…" from a selected GRID speaker's ordinary sentence, and ECHO ran `find_object`
@@ -177,5 +195,5 @@ Fusion server 237–357 MB over 300 s, ECHO harness about 1.0 GB with every reco
 |---|---|
 | PHANTOM unit + API + Fusion tests (`pytest`) | 135 passed, 0 failed, 0 skipped |
 | PHANTOM frontend production build | passes |
-| ECHO (`pytest`, project-echo) | 176 passed, 0 failed, 1 skipped (needs local Mirage weights) |
+| ECHO (`pytest`, project-echo) | 176 passed, 0 failed, 1 skipped (needs local Mirage weights); 193 passed, 1 skipped at ECHO v0.2.0 |
 | Coverage on the demonstration build | PHANTOM backend 52 % (`backend/fusion` 66 %); ECHO 65 % (PHANTOM bridge 79 %) |

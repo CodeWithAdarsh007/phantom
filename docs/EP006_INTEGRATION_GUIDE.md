@@ -40,12 +40,12 @@ python3 scripts/doctor.py           # include this output in any issue
 Without `--all`, everything except gesture selection and voice enrolment works. Fusion Studio then shows
 "hand model missing (hand_landmarker.task); run scripts/fetch_models.py --all" in the gesture panel.
 
-**ECHO**, at the commit this guide was tested with:
+**ECHO**, at the release this guide was tested with:
 
 ```bash
 git clone https://github.com/Tech-Side-Quest/project-echo.git
 cd project-echo
-git checkout 4dbe8201d19266d8676ae9f6fea1eb29c3ada7aa   # EP.006 bridge merge (#1); later commits on main should also work
+git checkout v0.2.0   # the ECHO release tested with PHANTOM v0.2.0
 ./setup.sh                          # pinned packages and models, SHA-256 verified; includes Whisper small
 ```
 

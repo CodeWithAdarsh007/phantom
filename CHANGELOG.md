@@ -1,11 +1,13 @@
 # Changelog
 
-## Unreleased: EP.006 programmable attention (proposed v0.2.0)
+## v0.2.0: Programmable Attention (2026-12-26, experimental)
+
+*Small models. Massive possibilities.*
 
 Fusion Studio connects PHANTOM to [PROJECT ECHO](https://github.com/Tech-Side-Quest/project-echo): one visible person
 is selected (click, keys or hand gesture), and only their extracted, epoch-tagged speech reaches ECHO. Measured on
 synthetic input only; see [EP.006 benchmarks](docs/EP006_BENCHMARKS.md) and
-[known limitations](docs/EP006_KNOWN_LIMITATIONS.md). Requires ECHO with its PHANTOM bridge (Apple Silicon Mac).
+[known limitations](docs/EP006_KNOWN_LIMITATIONS.md). Requires [ECHO v0.2.0](https://github.com/Tech-Side-Quest/project-echo/releases/tag/v0.2.0) (Apple Silicon Mac).
 
 * **Fusion Studio** (`#/fusion`, `/ws/fusion`): modes LIVE / ECHO / GESTURE / COMPARE, timing presets FAST / STABLE /
   QUALITY, live lifecycle states, ECHO transcript and decision panel, 9:16 recording views, END SESSION that clears
@@ -31,9 +33,16 @@ synthetic input only; see [EP.006 benchmarks](docs/EP006_BENCHMARKS.md) and
 * **Docs:** EP.006 architecture, benchmarks, integration guide, model manifest, known limitations, speech-recognition
   study, demonstration report; `MODEL_LICENSES.md`.
 * Offline pages say CONSISTENT instead of VERIFIED for voiceprint matches (similarity, not verification).
+* **Community:** thanks to [@CodeWithAdarsh007](https://github.com/CodeWithAdarsh007) for polishing the Linux
+  EGL/GLES check from the #10 review ([#13](https://github.com/Tech-Side-Quest/phantom/pull/13), fixes #11): the
+  missing-library message says "they/them" when both libraries are missing, and the status is computed once instead
+  of once per library. New issue [#15](https://github.com/Tech-Side-Quest/phantom/issues/15) tracks a live-engine
+  model test that assumes at least hosted-runner CPU speed (from the CPU numbers in #12).
 * Tested on an Apple M4 only. Windows, Linux and NVIDIA are untested for these features.
 
-## Unreleased (queued for v0.1.1)
+## v0.1.1 (2026-12-26)
+
+Tagged at `197523a`, the last commit before EP.006, so it contains only the fixes below on top of v0.1.0.
 
 Thanks to [@CodeWithAdarsh007](https://github.com/CodeWithAdarsh007) for the three fixes below and the Linux CPU
 validation run behind them ([#10](https://github.com/Tech-Side-Quest/phantom/pull/10)): PHANTOM's first community
@@ -45,8 +54,6 @@ contribution.
   now the problem is reported up front with the `sudo apt install libegl1 libgles2` hint.
 * Optional-model tests (WeSpeaker, TIGER) skip instead of failing on a core install without those models.
 * Dashboard copy says "this computer" instead of "this Mac", so it is correct on Linux and Windows too.
-* Polish from the #10 review (#11): the missing-library message uses "they/them" when both libraries are
-  missing, and the EGL/GLES status is computed once instead of once per library.
 
 ## v0.1.0: first public release (experimental)
 
