@@ -1,5 +1,38 @@
 # Changelog
 
+## Unreleased: EP.006 programmable attention (proposed v0.2.0)
+
+Fusion Studio connects PHANTOM to [PROJECT ECHO](https://github.com/Tech-Side-Quest/project-echo): one visible person
+is selected (click, keys or hand gesture), and only their extracted, epoch-tagged speech reaches ECHO. Measured on
+synthetic input only; see [EP.006 benchmarks](docs/EP006_BENCHMARKS.md) and
+[known limitations](docs/EP006_KNOWN_LIMITATIONS.md). Requires ECHO with its PHANTOM bridge (Apple Silicon Mac).
+
+* **Fusion Studio** (`#/fusion`, `/ws/fusion`): modes LIVE / ECHO / GESTURE / COMPARE, timing presets FAST / STABLE /
+  QUALITY, live lifecycle states, ECHO transcript and decision panel, 9:16 recording views, END SESSION that clears
+  everything, opt-in diagnostics with `scripts/replay_diagnostics.py`.
+* **Live engine:** SELECTED mode (Falcon on one chosen face), configurable hop and guard, selection epochs on every
+  chunk, automatic fallback to the 500 ms hop on overload, fault isolation (a failing window no longer stops the
+  engine; guard 0 ms is refused). Live Studio's own behaviour is unchanged.
+* **Attention controller** (`backend/fusion/`): one selection path; target lost → `TARGET_UNCERTAIN`, never
+  reassigned; utterance segmenter with pre-roll, adaptive hangover and half-duplex; loopback-only ECHO client.
+* **Gesture selection:** pointing dwell and open palm, MediaPipe Hand Landmarker (new optional model, fetched by
+  `fetch_models.py --all`), owner-face exclusion, ambiguity rules, cooldown.
+* **Consent enrolment** (optional, memory only): WeSpeaker similarity, labelled uncalibrated.
+* **Fusion Studio playback:** adaptive lead and catch-up, so the delay no longer stays at whatever the first chunks had.
+* **Fixes found while building it:** `/api/status` returned HTTP 500 when a camera reported identical frame
+  timestamps (infinite fps); NaN and infinity are now sent as null.
+* **Pre-publication audit fixes:** two hands selecting different people now select nobody; Live Studio is refused
+  with a clear message (WebSocket close 1013) while Fusion holds the engine; starting Fusion twice no longer
+  duplicates its workers; malformed WebSocket messages get an error reply instead of ending the session;
+  diagnostics replay ids are validated.
+* **Benchmarks:** `ep006_live` (engine sweep), `ep006_fusion` (routing against a headless ECHO; `EP006_ASR` selects
+  the recogniser), `ep006_asr_export` (extraction × speech recognition, optional Falcon-Big evaluation),
+  `tests/browser/qa_fusion.py`.
+* **Docs:** EP.006 architecture, benchmarks, integration guide, model manifest, known limitations, speech-recognition
+  study, demonstration report; `MODEL_LICENSES.md`.
+* Offline pages say CONSISTENT instead of VERIFIED for voiceprint matches (similarity, not verification).
+* Tested on an Apple M4 only. Windows, Linux and NVIDIA are untested for these features.
+
 ## Unreleased (queued for v0.1.1)
 
 Thanks to [@CodeWithAdarsh007](https://github.com/CodeWithAdarsh007) for the three fixes below and the Linux CPU

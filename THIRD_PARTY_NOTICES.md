@@ -4,7 +4,8 @@ PHANTOM's own code is released under the [MIT licence](LICENSE). That licence co
 for PHANTOM. The components below keep their own licences, and nothing here relicenses them.
 
 **Model weights are not in this repository.** `scripts/fetch_models.py` downloads each file from its
-official source at a pinned revision, verified by SHA-256. Their licences apply to your copy.
+official source at a pinned revision, verified by SHA-256. Their licences apply to your copy. A per-model
+summary, including the models ECHO runs for Fusion Studio, is in [MODEL_LICENSES.md](MODEL_LICENSES.md).
 
 ## Models (downloaded by `scripts/fetch_models.py`, not stored in git)
 
@@ -12,6 +13,7 @@ official source at a pinned revision, verified by SHA-256. Their licences apply 
 |---|---|---|---|
 | Falcon AV target-speaker extraction (checkpoint `falcon.pt`) | huggingface.co/JusperLee/Falcon @ `e50af934…` | Apache-2.0 (repository and model card) | Li et al. |
 | MediaPipe Face Landmarker (float16 v1) | storage.googleapis.com/mediapipe-models | Apache-2.0 | Google |
+| MediaPipe Hand Landmarker (float16 v1) | storage.googleapis.com/mediapipe-models | Apache-2.0 | Google · Fusion Studio gesture selection (`--all`) |
 | MediaPipe Selfie Multiclass 256×256 (float32 v1) | storage.googleapis.com/mediapipe-models | Apache-2.0 | Google · used only by the experiment generator (`--experiments`) |
 | YuNet face detector 2023mar | github.com/opencv/opencv_zoo | MIT | Shiqi Yu et al. |
 | WeSpeaker ResNet34-LM (VoxCeleb) ONNX | huggingface.co/Wespeaker/wespeaker-voxceleb-resnet34-LM @ `f0c48c29…` | **CC BY 4.0** — attribution: WeSpeaker project (Wang et al., 2023) | Trained on VoxCeleb |
@@ -24,6 +26,7 @@ official source at a pinned revision, verified by SHA-256. Their licences apply 
 | Path | Upstream | Licence |
 |---|---|---|
 | `backend/third_party/falcon/` | Falcon Studio runtime and model code (JusperLee/Falcon @ `398f9221…`) | Apache-2.0 (`LICENSE` included) |
+| `backend/third_party/falcon/configs/FalconBig.yml` | Falcon-Big model configuration (JusperLee/Falcon-Big, see `UPSTREAM.md`) | Apache-2.0 |
 | `backend/third_party/tiger/` | JusperLee/TIGER @ `9f18d4a…` (subset; see `PROVENANCE.md` for every change) | MIT, Copyright (c) 2026 Kai Li (`LICENSE` included) |
 
 ## Python packages (installed from PyPI, pinned in `requirements-lock.txt`)

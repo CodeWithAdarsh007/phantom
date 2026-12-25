@@ -2,6 +2,8 @@
 
 Measured where possible (numbers from `artifacts/benchmarks/`, SYNTHETIC GRID mixtures unless stated).
 
+Fusion Studio and programmable attention (EP.006) have their own list: [EP006_KNOWN_LIMITATIONS.md](EP006_KNOWN_LIMITATIONS.md).
+
 ## Separation quality
 
 * **It does not hear what the camera cannot see.** Falcon needs the target's mouth. With the face
