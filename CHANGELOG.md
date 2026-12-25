@@ -12,6 +12,8 @@ contribution.
   now the problem is reported up front with the `sudo apt install libegl1 libgles2` hint.
 * Optional-model tests (WeSpeaker, TIGER) skip instead of failing on a core install without those models.
 * Dashboard copy says "this computer" instead of "this Mac", so it is correct on Linux and Windows too.
+* Polish from the #10 review (#11): the missing-library message uses "they/them" when both libraries are
+  missing, and the EGL/GLES status is computed once instead of once per library.
 
 ## v0.1.0: first public release (experimental)
 

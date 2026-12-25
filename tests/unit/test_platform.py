@@ -137,10 +137,21 @@ def test_linux_gl_check_flags_missing_egl_and_gles():
         raise OSError(f"{soname}: cannot open shared object file: No such file or directory")
 
     assert linux_gl_status("linux", loader=missing) == {"libEGL.so.1": "MISSING", "libGLESv2.so.2": "MISSING"}
-    problems = linux_gl_problems("linux", loader=missing)
+    calls = []
+
+    def counting_missing(soname):
+        calls.append(soname)
+        raise OSError(f"{soname}: cannot open shared object file: No such file or directory")
+
+    problems = linux_gl_problems("linux", loader=counting_missing)
     assert len(problems) == 1
     assert "libEGL.so.1" in problems[0] and "libGLESv2.so.2" in problems[0]
     assert "sudo apt install libegl1 libgles2" in problems[0]
+    # Both libraries missing: plural wording, and the status is computed once,
+    # so the loader runs once per library, not once per library per check.
+    assert "but they could not be loaded" in problems[0]
+    assert "Install them with:" in problems[0]
+    assert calls == ["libEGL.so.1", "libGLESv2.so.2"]
 
     def only_egl_missing(soname):
         if soname == "libEGL.so.1":
@@ -148,7 +159,11 @@ def test_linux_gl_check_flags_missing_egl_and_gles():
         return object()
 
     assert linux_gl_status("linux", loader=only_egl_missing) == {"libEGL.so.1": "MISSING", "libGLESv2.so.2": "ok"}
-    assert "sudo apt install libegl1 " in linux_gl_problems("linux", loader=only_egl_missing)[0]
+    single = linux_gl_problems("linux", loader=only_egl_missing)[0]
+    assert "sudo apt install libegl1 " in single
+    # One library missing: singular wording stays.
+    assert "but it could not be loaded" in single
+    assert "Install it with:" in single
 
 
 def test_linux_gl_check_passes_when_libraries_load_and_skips_other_platforms():

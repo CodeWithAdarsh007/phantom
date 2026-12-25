@@ -50,14 +50,15 @@ def linux_gl_status(platform_name: str | None = None, loader=None) -> dict[str, 
 
 def linux_gl_problems(platform_name: str | None = None, loader=None) -> list[str]:
     """Human-readable problems for missing Linux EGL/GLES libraries, with the install hint."""
-    missing = [(s, p) for s, p in _LINUX_GL_LIBS
-               if linux_gl_status(platform_name, loader).get(s) == "MISSING"]
+    status = linux_gl_status(platform_name, loader)
+    missing = [(s, p) for s, p in _LINUX_GL_LIBS if status.get(s) == "MISSING"]
     if not missing:
         return []
     libs = " and ".join(s for s, _ in missing)
     pkgs = " ".join(p for _, p in missing)
-    return [f"MediaPipe face tracking needs {libs} on Linux, but it could not be loaded; "
+    pronoun, verb = ("they", "them") if len(missing) > 1 else ("it", "it")
+    return [f"MediaPipe face tracking needs {libs} on Linux, but {pronoun} could not be loaded; "
             f"the first processed video would fail at the tracking stage. "
-            f"Install it with: sudo apt install {pkgs} "
+            f"Install {verb} with: sudo apt install {pkgs} "
             f"(Fedora: sudo dnf install mesa-libEGL mesa-libGLES; see docs/INSTALL_LINUX.md), "
             f"then rerun python scripts/doctor.py"]
