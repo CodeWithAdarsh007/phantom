@@ -1,5 +1,6 @@
 """API contract with TestClient: health, same-origin guard, path confinement, upload validation (T24)."""
 import io
+import json
 
 import pytest
 from fastapi.testclient import TestClient
@@ -66,3 +67,26 @@ def test_benchmark_audio_confined(client):
     for url in ["/api/benchmarks/audio/S01/..%2F..%2F..%2Fconfigs%2Fmodel_registry.json",
                 "/api/benchmarks/audio/../../backend/config.py"]:
         assert client.get(url).status_code == 404
+
+
+def test_live_studio_is_refused_while_fusion_holds_the_engine():
+    """Fusion Studio refuses to start while Live Studio runs; Live Studio must likewise not take over the
+    engine while a Fusion session holds it (it would restart it under Fusion and stop it on disconnect)."""
+    import asyncio
+
+    from starlette.websockets import WebSocketDisconnect
+
+    app = create_app()
+    with TestClient(app, base_url="http://127.0.0.1:8790") as c:
+        lock = app.state.live_holder.setdefault("fusion_lock", asyncio.Lock())
+        asyncio.run(lock.acquire())   # what an active /ws/fusion connection holds
+        try:
+            with pytest.raises(WebSocketDisconnect) as exc:
+                with c.websocket_connect("/ws/live", headers={"host": "127.0.0.1:8790", "origin": "http://127.0.0.1:8790"}) as ws:
+                    ws.send_text(json.dumps({"type": "ping"}))
+                    ws.receive_text()   # without the guard this is the server's pong, and no disconnect is raised
+            assert exc.value.code == 1013
+        finally:
+            lock.release()
+        with c.websocket_connect("/ws/live", headers={"host": "127.0.0.1:8790", "origin": "http://127.0.0.1:8790"}) as ws:
+            ws.send_text(json.dumps({"type": "ping"}))   # accepted again once Fusion lets go

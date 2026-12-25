@@ -109,6 +109,10 @@ class FusionSession:
 
     # ------------------------------------------------------------------ lifecycle
     def on_started(self):
+        if self._threads:
+            # "start" again without "stop" (the engine restarts itself): stop the previous workers first, or two
+            # segmenter loops would split the chunk queue between them and cut every utterance into gaps
+            self.on_stopping()
         self.eng.on_chunk = self._on_chunk
         self.eng.on_frame = self._on_frame
         self.attention._reset()  # the engine restarted its epoch counter: start a new session
@@ -167,6 +171,14 @@ class FusionSession:
 
     # ------------------------------------------------------------------ client messages
     def handle(self, data: dict):
+        try:
+            return self._handle(data)
+        except (TypeError, ValueError, KeyError) as exc:
+            # a malformed message gets an error reply; it must not end the session (serve_live stops the engine
+            # when handle() raises)
+            return {"type": "error", "message": f"bad {data.get('type')!r} message: {exc}"[:300]}
+
+    def _handle(self, data: dict):
         typ = data.get("type")
         if typ == "select":
             targets = data.get("targets")

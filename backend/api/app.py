@@ -71,6 +71,7 @@ def create_app(jobs: JobManager | None = None) -> FastAPI:
                   telemetry={"tracing": False, "metrics": False, "logs": False, "operation_spans": False,
                              "auto_configure": False})
     app.state.jobs = jobs
+    app.state.live_holder = live_holder  # the shared live engine / Fusion session (read by tests)
 
     @app.middleware("http")
     async def local_only(request: Request, call_next):
@@ -614,6 +615,12 @@ def create_app(jobs: JobManager | None = None) -> FastAPI:
             await ws.close(code=1008)
             return
         from backend.streaming.live import LiveEngine, serve_live
+        fusion_lock = live_holder.get("fusion_lock")
+        if fusion_lock is not None and fusion_lock.locked():
+            # Fusion Studio owns the shared engine: a second client would restart it under Fusion and, on
+            # disconnect, stop it (Fusion already refuses to start while Live Studio is running)
+            await ws.close(code=1013, reason="Fusion Studio is using the live engine")
+            return
         eng = live_holder.get("engine")
         if eng is None:
             eng = LiveEngine()

@@ -231,3 +231,59 @@ def test_selected_asr_backend_is_sent_and_preloaded():
         assert u["asr"] == "whisper-turbo" and u["allow_discord"] is False
     finally:
         fs.on_stopping()
+
+
+def test_repeated_start_does_not_duplicate_workers():
+    """A second "start" without "stop" restarts the engine; the session must not run two sets of workers
+    (two segmenter loops would split the chunk queue and cut utterances into gaps)."""
+    eng, echo, fs = setup()
+    try:
+        n = len(fs._threads)
+        fs.on_started()
+        alive = [t for t in threading.enumerate() if t.name.startswith("fusion-seg")]
+        assert len(fs._threads) == n and len(alive) == 1
+        fs._on_frame(0.0, None, [{"id": 1, "status": "TRACKING"}])
+        fs.handle({"type": "select", "track": 1, "method": "mouse"})
+        push(fs, eng, speech(), track=1)
+        assert wait(lambda: echo.paths("/api/phantom/utterance"))
+        assert len(echo.paths("/api/phantom/utterance")) == 1
+    finally:
+        fs.on_stopping()
+
+
+def test_malformed_messages_get_an_error_not_a_crash():
+    eng, echo, fs = setup()
+    try:
+        for bad in ({"type": "select", "targets": 5}, {"type": "select", "track": {"x": 1}},
+                    {"type": "enroll", "track": 1, "seconds": "long"}, {"type": "select", "track": "abc"}):
+            r = fs.handle(bad)
+            assert r["type"] == "error", bad
+        assert fs.attention.track is None and fs.running   # nothing changed, session still up
+    finally:
+        fs.on_stopping()
+
+
+def test_gesture_selection_mid_utterance_discards_it():
+    """Brief scenario 8: someone raises a hand while the selected person is talking. The gesture changes the
+    epoch; the half-finished utterance of the previous person is discarded, never routed."""
+    eng, echo, fs = setup()
+    try:
+        fs.handle({"type": "select", "track": 1, "method": "mouse"})
+        x = speech(seconds_voice=2.0, tail=0.0)
+        push(fs, eng, x[: len(x) // 2 // 8000 * 8000], track=1)
+        assert wait(lambda: fs.segmenter.in_speech)
+        fs._gesture_state({"type": "gesture", "state": "SELECTED", "fire": 2, "hands": []})
+        assert fs.attention.track == 2 and fs.attention.method == "gesture"
+        time.sleep(0.4)
+        assert not echo.paths("/api/phantom/utterance")
+    finally:
+        fs.on_stopping()
+
+
+def test_diagnostic_replay_refuses_path_like_ids(tmp_path):
+    from backend.fusion.diagnostics import DiagRecorder
+    d = DiagRecorder(root=tmp_path)
+    d.start("s1")
+    (tmp_path / "secret.json").write_text(json.dumps({"files": {"asr_input": "x.wav"}}))
+    for uid in ("../secret", "..", "/etc/passwd", "a/b", "ABC!"):
+        assert d.load(uid) is None

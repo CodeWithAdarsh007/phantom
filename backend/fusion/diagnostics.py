@@ -19,6 +19,7 @@ scripts/replay_diagnostics.py), which separates extraction, segmentation and rec
 from __future__ import annotations
 
 import json
+import re
 import threading
 import time
 from pathlib import Path
@@ -29,6 +30,7 @@ import soundfile as sf
 from backend.config import DATA_DIR, SAMPLE_RATE
 
 ROOT = DATA_DIR / "diagnostics"
+UID_RX = re.compile(r"[0-9a-f]{1,32}")
 
 
 class DiagRecorder:
@@ -110,6 +112,8 @@ class DiagRecorder:
         if d is None:
             return None
         uid = uid or self.last_uid
+        if uid is not None and not UID_RX.fullmatch(str(uid)):
+            return None  # utterance ids are short hex strings; anything else (e.g. "../x") is not a saved utterance
         if uid is None:
             metas = sorted(d.glob("*.json"), key=lambda p: p.stat().st_mtime)
             if not metas:
