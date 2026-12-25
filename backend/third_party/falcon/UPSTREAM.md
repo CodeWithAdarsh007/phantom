@@ -13,4 +13,9 @@ If you change a file here, keep the Apache-2.0 notice, add a line describing the
 
 ## PHANTOM changes
 
-None.
+None to upstream files.
+
+Added (EP.006, optional Falcon-Big evaluation): `configs/FalconBig.yml`, a byte copy of `config.yaml` from
+https://huggingface.co/JusperLee/Falcon-Big at revision `676a37c01b715056e529a79c87dcf16ad9fabd02`, which the
+model card describes as a copy of `studio/configs/FalconBig.yml` (Apache-2.0). Weights: `falcon-big.pt`,
+49,645,087 bytes, sha256 `ce2a92a3188e8069e979f23aaec21cb6d439170aaf4002b4eaa234f0486e037e` (the Hub's LFS oid).

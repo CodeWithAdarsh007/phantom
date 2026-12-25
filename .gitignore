@@ -46,3 +46,6 @@ artifacts/handover/
 .idea/
 .vscode/
 Thumbs.db
+
+# EP.006 synthetic QA runs (screenshots, result.json): local only
+artifacts/ep006/

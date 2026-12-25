@@ -1,6 +1,8 @@
 """PHANTOM local API (FastAPI). Binds to 127.0.0.1; rejects cross-origin requests and WebSockets."""
 from __future__ import annotations
 
+import asyncio
+
 import csv
 import io
 import json
@@ -617,6 +619,31 @@ def create_app(jobs: JobManager | None = None) -> FastAPI:
             eng = LiveEngine()
             live_holder["engine"] = eng
         await serve_live(ws, eng)
+
+    @app.websocket("/ws/fusion")
+    async def fusion_ws(ws: WebSocket):
+        """EP.006 Fusion Studio: the live engine plus attention control, ECHO routing and gestures."""
+        if not local_host(ws.headers.get("host")) or not same_origin(ws.headers.get("origin"), ws.headers.get("host")):
+            await ws.close(code=1008)
+            return
+        from backend.fusion.session import FusionSession
+        from backend.streaming.live import LiveEngine, serve_live
+        eng = live_holder.get("engine")
+        if eng is None:
+            eng = LiveEngine()
+            live_holder["engine"] = eng
+        lock = live_holder.setdefault("fusion_lock", asyncio.Lock())
+        # one Fusion client at a time, and never while a previous connection is still shutting the engine down
+        # (its cleanup would otherwise stop the engine the new client has just started)
+        if eng.running or lock.locked():
+            await ws.close(code=1013, reason="the live engine is in use or still stopping")
+            return
+        async with lock:
+            fusion = live_holder.get("fusion")
+            if fusion is None or fusion.eng is not eng:
+                fusion = FusionSession(eng)
+                live_holder["fusion"] = fusion
+            await serve_live(ws, eng, ext=fusion)
 
     # ------------------------------------------------------------------ frontend
     if config.FRONTEND_DIST.is_dir():
