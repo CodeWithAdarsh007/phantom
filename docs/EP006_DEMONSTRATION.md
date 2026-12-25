@@ -61,7 +61,7 @@ These are measured, but only with GRID corpus mixtures and text-to-speech voices
 
 * extraction quality (SI-SDRi) for each timing preset;
 * engine and browser latency, switch time, endurance;
-* command routing through the real ECHO pipeline (17/18 with Whisper small, 18/18 with turbo, 15/18 with Whistle);
+* command routing through the real ECHO pipeline (25 Dec: 17/18 with Whisper small, 18/18 with turbo, 15/18 with Whistle; rerun with ECHO v0.2.0 in the benchmarks);
 * speech-recognition accuracy under simulated leakage, including Hindi and Hinglish;
 * stale-epoch refusal, target-uncertain pause, unsafe-request refusal, half-duplex.
 

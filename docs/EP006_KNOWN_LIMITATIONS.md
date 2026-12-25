@@ -31,9 +31,11 @@ quality, live mode, hardware) are in [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md
 
 ## Speech recognition and commands
 
-* **Whistle can hear "stop" as "start"** (synthetic voice, three runs out of three), and ECHO then performs the
-  opposite action. This affects only the Whistle recogniser, which is ECHO's push-to-talk default and optional in
-  Fusion. Fusion's default, Whisper small, heard the sentence correctly. A fix is tracked in [ECHO #2](https://github.com/Tech-Side-Quest/project-echo/issues/2).
+* **A recogniser can confidently hear the opposite command.** Whistle heard "stop monitoring SpongeBob" as "start
+  monitoring" (3 of 3 runs on 25 Dec), and ECHO created the rule. ECHO v0.2.0 ([#2](https://github.com/Tech-Side-Quest/project-echo/issues/2))
+  re-checks Whistle's rule changes with Whisper small, asks again when they disagree, and needs clear start evidence
+  before it creates a rule. This makes opposite actions much rarer on synthetic speech, but it cannot rule them out:
+  if the recogniser in use confidently hears the opposite word, the text is a valid command.
 * **ASR cannot tell speakers apart.** If enough of the other person's command leaks through, it can be transcribed.
   ECHO's polarity check refuses an utterance that contains both start and stop, but it cannot catch a leaked command
   that replaces the selected person's words entirely.

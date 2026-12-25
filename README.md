@@ -15,8 +15,8 @@ Everything runs on your own machine: no cloud, no accounts, no telemetry.
 
 *Tech Side Quest · EP.005, EP.006* · [Instagram](https://www.instagram.com/tech_sidequest/) · [GitHub](https://github.com/Tech-Side-Quest)
 
-> **Status: experimental.** Latest release v0.1.0; `main` also carries the unreleased EP.006 Fusion Studio
-> ([what's new](#new-in-ep006-programmable-attention)). Tested on an Apple Silicon Mac. On Windows and Linux the real models
+> **Status: experimental.** Latest release **v0.2.0 "Programmable Attention"** (EP.006 Fusion Studio,
+> [what's new](#new-in-ep006-programmable-attention)), which works with ECHO v0.2.0. Tested on an Apple Silicon Mac. On Windows and Linux the real models
 > pass automated tests on GitHub's CPU-only virtual machines, but nobody has confirmed them on a real PC or
 > an NVIDIA GPU yet: [help validating them](#hardware-support) is very welcome.
 
@@ -95,7 +95,7 @@ flowchart LR
 | Two-speaker extraction (S02), selected face, SI-SDRi per speaker | STABLE +11.2 / +12.5 dB · FAST +10.7 / +13.4 · QUALITY +12.4 / +14.1 |
 | Similar voices, STABLE | +3.5 / +4.7 dB (weak) |
 | Browser playback latency, STABLE / FAST (excludes mic input) | 910–942 ms / 652–708 ms |
-| Command routing through real ECHO, 18 cases (TTS voices) | Whisper small 17/18 · turbo 18/18 · Whistle 15/18 |
+| Command routing through real ECHO, 18 cases (TTS voices) | 25 Dec: Whisper small 17/18 · turbo 18/18 · Whistle 15/18 (one opposite action). 26 Dec, ECHO v0.2.0: small 14/18 (wake word lost, nothing wrong executed; same with older ECHO) · turbo 18/18 · Whistle 15/18 (no opposite action). [Details](docs/EP006_BENCHMARKS.md#5-command-routing-on-the-real-echo-pipeline) |
 | Hand tracking | 6.4–7.1 ms per frame, CPU |
 
 **About the EP.006 video.** It was recorded live with two real people, a laptop webcam and its microphone. It
