@@ -8,6 +8,8 @@ Two gestures, both held for a dwell time so a passing hand never selects anyone:
   ``ray_tol`` face widths of the ray. If a second face is nearly as close to the ray, the gesture is
   AMBIGUOUS and nothing is selected.
 * OPEN PALM raised next to one's own face for ``palm_dwell_s`` -> that face ("listen to me").
+* Several hands that name *different* people at the same moment (two raised palms, or a point and a palm at two
+  people) are AMBIGUOUS too: the selector never picks one of them.
 
 After a selection there is a ``cooldown_s`` and the hand must release (no candidate for ``rearm_s``)
 before the next one. Every selection goes through the attention controller like a mouse click.
@@ -135,21 +137,31 @@ class GestureSelector:
         c = self.cfg
         faces = [f for f in faces if f.get("box")]
         cand, reason, gesture = None, "no hand in view", None
+        found = []  # (candidate, reason, gesture) of every hand that names someone
         for h in hands:
             if h.get("score", 1.0) < c.min_score:
                 continue
             lm, world = np.asarray(h["lm"], float), np.asarray(h["world"], float)
             f = features(lm, world)
+            hc = None
             if f["pointing"] and f["reach"] > 0.8:
                 gesture = "POINT"
-                cand, reason = self._point(f, lm, faces)
+                hc, reason = self._point(f, lm, faces)
             elif f["open"]:
                 gesture = "PALM"
-                cand, reason = self._palm(f, faces)
+                hc, reason = self._palm(f, faces)
             else:
                 reason = "hand seen, no selection gesture"
-            if cand is not None:
+            if hc == "AMBIGUOUS":
+                found = [(hc, reason, gesture)]
                 break
+            if hc is not None:
+                found.append((hc, reason, gesture))
+        if found:
+            cand, reason, gesture = found[0]
+            if cand != "AMBIGUOUS" and len({fc[1] for fc, _, _ in found}) > 1:
+                # two hands name two different people (e.g. both raise a palm): never pick one of them
+                cand, reason = "AMBIGUOUS", "two hands select different people"
         out = {"gesture": gesture, "reason": reason, "candidate": None, "progress": 0.0, "fire": None,
                "cooldown_s": round(max(0.0, self.cooldown_until - t), 2), "state": "IDLE"}
         if cand == "AMBIGUOUS":

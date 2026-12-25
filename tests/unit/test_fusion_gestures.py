@@ -126,3 +126,27 @@ def test_mirrored_scene_selects_the_same_person():
     fm = [face(1, W - A[0], A[1]), face(2, W - B[0], B[1])]
     fired, _ = run(GestureSelector(), lambda: [mir], fm, seconds=1.0)
     assert fired == [2]
+
+
+def test_two_people_raising_palms_at_once_selects_nobody():
+    """Two open palms beside two different faces: the selector must not pick whichever hand MediaPipe lists
+    first (brief scenario 10). It reports AMBIGUOUS, in either hand order, and selects nobody."""
+    left = make_hand((290, 330), -90, ext=(True,) * 5, fan=True)     # raised beside face 1
+    right = make_hand((690, 330), -90, ext=(True,) * 5, fan=True)    # raised beside face 2
+    for order in ([left, right], [right, left]):
+        sel = GestureSelector()
+        fired, last = run(sel, lambda: order, [face(1, *A), face(2, *B)], seconds=2.0)
+        assert fired == [] and last["state"] == "AMBIGUOUS"
+    # each palm alone still selects its own face (the single-person case shown in the EP.006 demo)
+    for hand, want in ((left, 1), (right, 2)):
+        fired, _ = run(GestureSelector(), lambda: [hand], [face(1, *A), face(2, *B)], seconds=1.5)
+        assert fired == [want]
+
+
+def test_point_and_palm_naming_the_same_person_still_selects_them():
+    """Not a conflict: A points at B while B raises a palm beside their own face."""
+    wrist = (300, 330)
+    point = make_hand(wrist, aim(wrist, B))
+    palm = make_hand((690, 330), -90, ext=(True,) * 5, fan=True)
+    fired, _ = run(GestureSelector(), lambda: [point, palm], [face(1, *A), face(2, *B)], seconds=1.5)
+    assert fired == [2]
