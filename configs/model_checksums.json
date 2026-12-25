@@ -17,6 +17,9 @@
   "tiger_tiny_config": {"required": false, "file": "tiger_tiny/config.json", "bytes": 247, "sha256": "09ff12671f100b376598f56ff5085be06e0a09a1ff8536eef8c8831776ff77a4",
              "url": "https://huggingface.co/JusperLee/TIGER-speech-tiny/resolve/63c431b0639a6cbe8b923a99ab2e809ee610ad33/config.json",
              "note": "architecture hyper-parameters for TIGER-speech tiny (same revision as the weights)"},
+  "hand_landmarker": {"required": false, "group": "fusion", "file": "mediapipe/hand_landmarker.task", "bytes": 7819105, "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+             "url": "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+             "note": "EP.006 Fusion gesture selection (Apache-2.0). Optional: Fusion runs without gestures if it is absent"},
   "person_segmenter": {"required": false, "group": "experiments", "file": "mediapipe/selfie_multiclass_256x256.tflite", "bytes": 16371837, "sha256": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0",
              "url": "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/1/selfie_multiclass_256x256.tflite",
              "note": "controlled-experiment composite generator only; never loaded by inference"}

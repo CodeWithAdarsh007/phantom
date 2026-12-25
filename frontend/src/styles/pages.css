@@ -200,3 +200,66 @@ details.panel > summary { cursor: pointer; list-style: none; }
 details.panel > summary::-webkit-details-marker { display: none; }
 details.panel > summary h2::before { content: '+ '; }
 details.panel[open] > summary h2::before { content: '− '; }
+
+/* ---------- EP.006 Fusion Studio ---------- */
+.f-grid { display: grid; gap: var(--gap-l); align-items: start;
+  grid-template-columns: minmax(0, 1.55fr) minmax(360px, 1fr);
+  grid-template-areas: "stage attn" "stage echo" "audio echo" "tele tele" "compare warn"; }
+.p-stage { grid-area: stage; } .p-audio { grid-area: audio; } .p-attn { grid-area: attn; } .p-echo { grid-area: echo; }
+.p-compare { grid-area: compare; } .p-tele { grid-area: tele; } .f-warn { grid-area: warn; }
+@media (max-width: 1280px) { .f-grid { grid-template-columns: 1fr; grid-template-areas: "stage" "attn" "echo" "audio" "tele" "compare" "warn"; } }
+.f-stage video.mirrored { transform: scaleX(-1); }
+.f-lc { position: absolute; top: 10px; right: 10px; font-weight: 900; font-size: var(--fs-l); padding: 4px 12px; border: var(--b) solid var(--black); color: var(--black); background: var(--concrete); text-transform: uppercase; }
+.f-wave { display: block; width: 100%; height: 86px; border: 2px solid var(--black-3); }
+.f-wlabel { font-size: var(--fs-xs); color: #a9aba4; margin: 8px 0 4px; }
+.f-wlabel:first-child { margin-top: 0; }
+.f-big { font-weight: 900; font-size: var(--fs-2xl); line-height: 1; letter-spacing: -.01em; margin-bottom: 8px; color: var(--lime); }
+.f-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+.f-chip { display: inline-block; border: var(--b) solid var(--black); padding: 3px 10px; font-weight: 900; font-size: var(--fs-s); color: var(--black); text-transform: uppercase; }
+.f-reason { font-size: var(--fs-xs); color: #c9cbc3; }
+.f-kv { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 8px; font-family: var(--font-mono); font-size: var(--fs-s); padding: 3px 0; border-bottom: 1px solid var(--black-3); }
+.f-kv .k { color: #a9aba4; text-transform: uppercase; font-size: var(--fs-xs); }
+.f-kv .v { overflow-wrap: anywhere; }
+.f-sub { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--lime); margin: 14px 0 4px; letter-spacing: .06em; }
+.f-hist { font-size: var(--fs-xs); color: #c9cbc3; display: grid; gap: 2px; margin-top: 6px; }
+.f-dim { color: #8b8d86; font-size: var(--fs-xs); margin-top: 4px; }
+.f-bar { height: 10px; border: 2px solid var(--black-3); background: var(--black-2); margin: 6px 0; }
+.f-bar i { display: block; height: 100%; background: var(--blue); }
+.f-check { display: flex; gap: 8px; align-items: flex-start; font-size: var(--fs-xs); margin: 6px 0; color: #c9cbc3; }
+.f-sims { font-size: var(--fs-s); margin-top: 6px; }
+.f-warnline { color: var(--red); font-family: var(--font-mono); font-size: var(--fs-xs); margin-top: 4px; }
+.f-live { color: #5AF2C8; font-size: var(--fs-s); margin: 6px 0; }
+.f-interim { font-size: var(--fs-m); color: #c9cbc3; font-style: italic; margin: 6px 0; }
+.f-result { border: var(--b) solid var(--black-3); padding: 10px; margin-top: 8px; }
+.f-result.ok { border-color: var(--lime); } .f-result.no { border-color: var(--red); }
+.f-transcript { font-weight: 800; font-size: var(--fs-l); line-height: 1.2; margin-bottom: 4px; }
+.f-transcript.dim { color: #a9aba4; }
+.f-trace { font-size: var(--fs-xs); color: #a9aba4; margin-top: 8px; display: grid; gap: 1px; }
+.f-gest, .f-enroll { margin-top: 10px; border-top: 2px solid var(--black-3); padding-top: 6px; }
+
+/* recording views: 9:16 frame, Instagram-safe margins, real data only */
+.shell.fusion-prod .header, .shell.fusion-prod .nav { display: none; }
+.fusion.f-prod { position: fixed; inset: 0; background: #000; padding: 0; z-index: 20; display: flex; align-items: center; justify-content: center; }
+.fusion.f-prod .f-title, .fusion.f-prod .f-note, .fusion.f-prod .f-warn, .fusion.f-prod .live-ctl { display: none; }
+.fusion.f-prod .f-grid { display: flex; flex-direction: column; gap: 14px; height: 100vh; aspect-ratio: 9 / 16; max-width: 100vw;
+  padding: 11vh 4.5vh 19vh 3vh; background: var(--black); box-sizing: border-box; overflow: hidden; }
+.fusion.f-prod .f-grid > * { display: none; box-shadow: none; width: 100%; flex: 0 0 auto; min-width: 0; }
+.fusion.f-prod .f-grid > .p-echo, .fusion.f-prod .f-grid > .p-attn, .fusion.f-prod .f-grid > .p-compare { flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.fusion.f-prod .f-stage { aspect-ratio: 4 / 5; }
+.fusion.f-prod .f-stage video { object-fit: cover; }
+.fusion.f-prod .f-big { font-size: 5vh; }
+.fusion.f-prod .f-transcript { font-size: 3vh; }
+.fusion.f-prod .f-lc { font-size: 2.6vh; }
+.fusion.f-prod .f-wave { height: 14vh; }
+.fusion.f-prod .metrics { grid-template-columns: 1fr 1fr; }
+.fusion.f-prod .metric .v { font-size: 3vh; }
+.fusion.view-stage .p-stage, .fusion.view-gesture .p-stage, .fusion.view-split .p-stage, .fusion.view-compare .p-stage,
+.fusion.view-audio .p-audio, .fusion.view-echo .p-echo, .fusion.view-attention .p-attn, .fusion.view-gesture .p-attn,
+.fusion.view-split .p-echo, .fusion.view-compare .p-compare, .fusion.view-telemetry .p-tele, .fusion.view-audio .p-stage { display: block !important; }
+.fusion.view-split .f-stage, .fusion.view-compare .f-stage, .fusion.view-audio .f-stage { aspect-ratio: 16 / 10; }
+.fusion.view-gesture .p-attn .f-attn, .fusion.view-gesture .p-attn .f-enroll { display: none; }
+.f-exit { position: fixed; top: 8px; left: 8px; z-index: 30; display: none; }
+.fusion.f-prod .f-exit { display: inline-flex; }
+
+/* EP.006: diagnostic recording is visibly on */
+.fusion .btn.small.rec { background: var(--red, #e5484d); border-color: var(--red, #e5484d); color: #fff; }

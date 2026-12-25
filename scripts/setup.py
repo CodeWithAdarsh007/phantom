@@ -3,7 +3,7 @@
 
     python scripts/setup.py                  # core models (~51 MB), CPU PyTorch on Linux/Windows
     python scripts/setup.py --torch cuda     # Linux/Windows with an NVIDIA GPU (PyTorch CUDA 12.6 wheels)
-    python scripts/setup.py --all            # + optional models (~55 MB more)
+    python scripts/setup.py --all            # + optional models (~63 MB more)
 
 Steps:
 1. Check the tools.
@@ -82,7 +82,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--torch", choices=["auto", "cpu", "cuda", "cuda130"], default="auto",
                     help="PyTorch build. auto = the default macOS wheel (MPS) on macOS, CPU wheels on Linux/Windows")
-    ap.add_argument("--all", action="store_true", help="also download the optional models (~55 MB)")
+    ap.add_argument("--all", action="store_true", help="also download the optional models (~63 MB)")
     ap.add_argument("--skip-models", action="store_true")
     ap.add_argument("--skip-frontend", action="store_true", help="skip npm (e.g. if you only run tests)")
     ap.add_argument("--skip-selftest", action="store_true")
@@ -141,7 +141,7 @@ def main() -> int:
         if a.all:
             print("   optional: WeSpeaker 26.5 MB, TIGER-speech tiny 0.5 MB, DeepFilterNet3 27.9 MB (macOS arm64 only)")
         else:
-            print("   optional models are skipped; add --all to fetch them (~55 MB)")
+            print("   optional models are skipped; add --all to fetch them (~63 MB)")
         run([VENV_PY, "scripts/fetch_models.py"] + (["--all"] if a.all else []))
 
     if not a.skip_frontend:

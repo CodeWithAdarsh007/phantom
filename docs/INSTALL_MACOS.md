@@ -21,7 +21,7 @@ MediaPipe publish no x86_64 macOS wheels.
 brew install python@3.11 ffmpeg node        # skip any you already have
 git clone https://github.com/Tech-Side-Quest/phantom.git
 cd phantom
-python3 scripts/setup.py                    # add --all for the optional models (~55 MB)
+python3 scripts/setup.py                    # add --all for the optional models (~63 MB)
 python3 scripts/start.py --open             # → http://127.0.0.1:8790
 ```
 
